@@ -59,6 +59,9 @@ const nearestDuration = sec => String(DURATION_PRESETS.reduce(
 const volumeToWire = v => (v < 0.34 ? 0 : v < 0.67 ? 1 : 2);
 const wireToVolume = w => w / 2;
 
+// An ON report this soon after a stop means the siren ignored the stop.
+const STOP_IGNORED_WINDOW_MS = 3000;
+
 // -----------------------------------------------------------------------------
 
 class EkazaSiren extends TuyaSpecificClusterDevice {
@@ -146,6 +149,7 @@ class EkazaSiren extends TuyaSpecificClusterDevice {
         // The OFF reported for the stop we send while retrying a start is not a real stop.
         if (!value && this._retryingStart) { this.log('Alarm: OFF (start retry)'); break; }
         if (value && this._alarmOnWaiter) this._alarmOnWaiter();
+        if (value) this._stopAgainIfIgnored();
         if (this.getCapabilityValue('onoff') !== value)
           await this.setCapabilityValue('onoff', value)
             .catch(e => this.error('alarm update:', e));
@@ -214,6 +218,8 @@ class EkazaSiren extends TuyaSpecificClusterDevice {
    */
   async _playSiren(melody, volume, duration) {
     this.log(`Siren: melody=${melody}, volume=${volume}, duration=${duration}s`);
+    const stops = this._stopCount ?? 0;
+    this._stoppedAt = 0;
 
     // Send configuration before triggering alarm
     await this.sendBulkCommands([
@@ -224,7 +230,7 @@ class EkazaSiren extends TuyaSpecificClusterDevice {
 
     // Trigger alarm. The device sometimes ignores the first start right after a melody change
     // (it answers SUCCESS but never reports the alarm as ON), so the start is confirmed.
-    if (!(await this._startAlarm())) {
+    if (!(await this._startAlarm(stops))) {
       this.error('Siren did not confirm the start');
       throw new Error('The siren did not start');
     }
@@ -261,20 +267,29 @@ class EkazaSiren extends TuyaSpecificClusterDevice {
   /**
    * Switch the alarm on and wait for the device to report it (DP13 = true, normally within
    * ~100 ms). If it does not, retry once the way that works in practice: stop, then start.
+   * @param {number} stops Value of _stopCount when this start was requested
    * @returns {Promise<boolean>} true once the device reported the alarm as ON
+   * @throws {Error} when the siren was stopped meanwhile: it must not sound after that
    */
-  async _startAlarm() {
+  async _startAlarm(stops) {
+    const assertNotStopped = () => {
+      if ((this._stopCount ?? 0) !== stops) throw new Error('Stopped before the siren started');
+    };
     try {
       for (let attempt = 0; attempt < 2; attempt++) {
+        assertNotStopped();
         if (attempt > 0) {
           this.log('Siren: start not confirmed, retrying (stop, then start)');
           this._retryingStart = true;
           await this.writeBool(DP.ALARM, false).catch(() => {});
           await new Promise(resolve => this.homey.setTimeout(resolve, 300));
+          assertNotStopped();
         }
         const confirmed = this._waitAlarmOn(1500);
         await this.writeBool(DP.ALARM, true);
-        if (await confirmed) return true;
+        const isOn = await confirmed;
+        assertNotStopped();
+        if (isOn) return true;
       }
       return false;
     } finally {
@@ -328,11 +343,29 @@ class EkazaSiren extends TuyaSpecificClusterDevice {
    * Stop siren immediately.
    */
   async _stopSiren() {
+    this._stopCount = (this._stopCount ?? 0) + 1; // cancels a start still in progress
+    this._stoppedAt = Date.now();
     await this.writeBool(DP.ALARM, false);
     this.homey.clearTimeout(this._alarmAutoResetTimer);
     this._alarmAutoResetTimer = null;
     this._triggerFlow('siren_deactivated', { reason: 'manual' });
     this.log('Siren stopped');
+  }
+
+  /**
+   * The siren reported ON although the last request was a stop. It answers SUCCESS to a stop that
+   * arrives right behind the start (25 ms apart, 2026-12-10) but plays the whole duration anyway,
+   * up to 30 min. Wait the same 300 ms as the start retry, then send the stop again.
+   */
+  _stopAgainIfIgnored() {
+    const stops = this._stopCount;
+    if (!this._stoppedAt || Date.now() - this._stoppedAt > STOP_IGNORED_WINDOW_MS) return;
+    this.homey.setTimeout(() => {
+      // Started again, stopped again or already silent meanwhile.
+      if (!this._stoppedAt || this._stopCount !== stops || this.getCapabilityValue('onoff') === false) return;
+      this.log('Siren: stop ignored, sending it again');
+      this.writeBool(DP.ALARM, false).catch(err => this.error('Siren stop retry:', err.message));
+    }, 300);
   }
 
   /**
