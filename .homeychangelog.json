@@ -16,5 +16,8 @@
   },
   "1.0.5": {
     "en": "Now requires Homey 12.11 or newer. Adds the Tuya rain sensor (TS0207), shown as a rain alarm: rain turns on at once and turns off after the sensor has stayed dry for a delay you set (5 minutes by default). More reliable availability: a device that stops answering commands is marked unavailable sooner, and a device brought back is no longer marked unavailable again a minute later. Updated Zigbee libraries."
+  },
+  "1.0.6": {
+    "en": "Siren: stopping it while it is still starting now works, and a stop the siren ignores is sent again. Fixed: when a reply from a device got lost, the app could repeat an old on/off command and undo a newer one. Fixed: changing the power-on behavior of the 1-channel switch no longer looks like a power cut. A power-on behavior it did not accept now shows an error instead of looking saved."
   }
 }
