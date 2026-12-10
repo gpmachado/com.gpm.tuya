@@ -1,8 +1,8 @@
 'use strict';
 
 const Homey = require('homey');
-const { debug } = require('zigbee-clusters');
 const { ZCL_DEBUG } = require('./lib/constants');
+const { setupZclDebug } = require('./lib/zclDebug');
 
 const { registerCustomClusters } = require('./lib/clusterRegistry');
 registerCustomClusters();
@@ -11,7 +11,7 @@ registerCustomClusters();
 // true  -> verbose ZCL frame logging (useful during development / sniffing)
 // false -> silent (production)
 // Flip ZCL_DEBUG in lib/constants.js instead of hunting across every device.js.
-debug(ZCL_DEBUG);
+setupZclDebug(ZCL_DEBUG);
 // -----------------------------------------------------------------------------
 
 

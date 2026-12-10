@@ -22,7 +22,6 @@ class TempHumidClock extends TuyaSpecificClusterDevice {
   async onNodeInit({ zclNode }) {
     await super.onNodeInit({ zclNode });
 
-    this.printNode();
 
     // The node's address next to the device id of every log line: ties a Zigbee frame, a sniffer
     // capture or a binding error to the device it came from.

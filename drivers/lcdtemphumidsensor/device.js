@@ -28,7 +28,6 @@ class LCDTempHumidSensor extends ZigBeeDevice {
     // CRITICAL: Call super first to let the ZigBeeDevice framework wire up the registered capabilities.
     await super.onNodeInit({ zclNode });
 
-    this.printNode();
 
     // The node's address next to the device id of every log line: ties a Zigbee frame, a sniffer
     // capture or a binding error to the device it came from.
