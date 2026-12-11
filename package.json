@@ -1,11 +1,11 @@
 {
   "name": "com.gpm.tuya",
-  "version": "1.0.3",
+  "version": "1.0.6",
   "main": "app.js",
   "scripts": {
     "update:supported-devices": "node scripts/generate-supported-devices.js",
     "check:supported-devices": "node scripts/generate-supported-devices.js --check",
-    "test": "node test/time-cluster.test.js && node test/node-log.test.js && node test/availability.test.js && node test/check-log.test.js"
+    "test": "node test/time-cluster.test.js && node test/node-log.test.js && node test/availability.test.js && node test/check-log.test.js && node --test test/tuyaDatapoints.test.js"
   },
   "dependencies": {
     "homey-zigbeedriver": "^2.2.17",
