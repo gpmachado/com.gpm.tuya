@@ -104,6 +104,7 @@ class LCDTempHumidSensor extends ZigBeeDevice {
       report: 'batteryPercentageRemaining',
       reportParser: (value) => {
         this._markAliveFromAvailability?.('battery');
+        if (typeof value !== 'number' || value > 200) return null; // 0xFF = unknown
         const result = Math.min(100, Math.max(0, Math.round(value / 2)));
         this.log(`[Battery] ${result}%`);
         applyBatteryAlarm(this, result);

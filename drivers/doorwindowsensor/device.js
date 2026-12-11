@@ -65,12 +65,13 @@ const IAS_ZONE_ID  = 1;
 
 // IAS zoneStatus bitmask positions (ZCL spec 8.2.2.2.1.6)
 const IAS_BIT_ALARM1   = 0x0001; // door/window open
+const IAS_BIT_ALARM2   = 0x0002; // logged only
 const IAS_BIT_BATTERY  = 0x0008; // low battery
 
 // Battery reporting: keep a gentle periodic report and report on 1 raw-unit change.
 // TS0203 availability is tracked from any inbound frame, not only battery reports.
-const BATTERY_REPORT_MAX_INTERVAL_S = 600;   // TESTE: 10 min (producao: 14400 = 4 h)
-const BATTERY_REPORT_MIN_INTERVAL_S = 60;    // TESTE: 1 min (producao: 3600 = 1 h)
+const BATTERY_REPORT_MAX_INTERVAL_S = 14400; // 4 h
+const BATTERY_REPORT_MIN_INTERVAL_S = 3600;  // 1 h
 const BATTERY_REPORT_MIN_CHANGE = 1;
 
 // -----------------------------------------------------------------------------
@@ -192,17 +193,17 @@ class DoorWindowSensorDevice extends ZigBeeDevice {
 
   /**
    * Parse IAS zoneStatus bitmap and update capabilities.
-   * Evaluates alarm1 and alarm2 (dual-bit check) to ensure compatibility.
+   * Open is alarm 1 only, as in zigbee-herdsman-converters (TS0203): on a sensor with a single
+   * alarm the alarm 2 bit can be stuck or random. It is still logged.
    * @param {number|Buffer|object} zoneStatus
    */
   _applyZoneStatus(zoneStatus) {
     const bitmap = IASZoneHelper.toUint16(zoneStatus);
-    const alarm1 = !!(bitmap & IAS_BIT_ALARM1);
-    const alarm2 = !!(bitmap & 0x0002); // alarm2 secondary
-    const open = alarm1 || alarm2;
+    const open = !!(bitmap & IAS_BIT_ALARM1);
+    const alarm2 = !!(bitmap & IAS_BIT_ALARM2);
     const batteryLow = !!(bitmap & IAS_BIT_BATTERY);
 
-    this.log(`[IAS] open=${open} (alarm1=${alarm1}, alarm2=${alarm2}) batteryLow=${batteryLow} (0x${bitmap.toString(16).padStart(4, '0')})`);
+    this.log(`[IAS] open=${open} (alarm2=${alarm2}) batteryLow=${batteryLow} (0x${bitmap.toString(16).padStart(4, '0')})`);
 
     this._setCapSafe('alarm_contact', open);
     this._setCapSafe('alarm_battery', batteryLow);
@@ -241,11 +242,12 @@ class DoorWindowSensorDevice extends ZigBeeDevice {
 
   /**
    * Convert ZCL batteryPercentageRemaining (0-200) to Homey percent (0-100).
+   * 0xFF means "unknown" and is ignored.
    * @param {number} value
    * @param {string} source
    */
   _applyBatteryPercentage(value, source) {
-    if (typeof value !== 'number') return;
+    if (typeof value !== 'number' || value > 200) return;
     const percentage = Math.max(0, Math.min(100, Math.round(value / 2)));
     this._notifyAvailability(source);
     this.log(`[Battery] ${percentage}% (raw=${value})`);

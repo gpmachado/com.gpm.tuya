@@ -34,7 +34,7 @@ class WirelessSwitchRemote2Gang extends ZigBeeDevice {
       this.registerCapability('measure_battery', CLUSTER.POWER_CONFIGURATION, {
         report: 'batteryPercentageRemaining',
         reportParser: v => {
-          if (typeof v !== 'number') return null;
+          if (typeof v !== 'number' || v > 200) return null; // 0xFF = unknown
           const result = Math.round(v / 2);
           applyBatteryAlarm(this, result);
           return result;
