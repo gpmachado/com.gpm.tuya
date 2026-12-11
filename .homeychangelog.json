@@ -21,6 +21,6 @@
     "en": "Siren: stopping it while it is still starting now works, and a stop the siren ignores is sent again. Fixed: when a reply from a device got lost, the app could repeat an old on/off command and undo a newer one. Fixed: changing the power-on behavior of the 1-channel switch no longer looks like a power cut. A power-on behavior it did not accept now shows an error instead of looking saved."
   },
   "1.0.7": {
-    "en": "Switches and power strip: an on/off command that gets no answer after three attempts now shows an error and keeps the previous state, instead of looking as if it worked. A flow that uses it now sees the failure."
+    "en": "Siren: stopping it while it is still starting now works, and a stop the siren ignores is sent again. Fixed: when a reply from a device got lost, the app could repeat an old on/off command and undo a newer one. Fixed: changing the power-on behavior of the 1-channel switch no longer looks like a power cut. A power-on behavior it did not accept now shows an error instead of looking saved. Switches and power strip: an on/off command that gets no answer after three attempts now shows an error and keeps the previous state, instead of looking as if it worked. A flow that uses it now sees the failure."
   }
 }
