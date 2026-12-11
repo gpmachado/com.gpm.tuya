@@ -22,12 +22,12 @@
  * onEndDeviceAnnounce (device rejoining the network).
  *
  * Enrollment:
- *   zoneEnrollResponse sent on every init.
+ *   zoneEnrollResponse sent on every init (via IASZoneHelper).
  *   onZoneEnrollRequest handles re-enrollment after factory reset.
+ *   While not enrolled, IASZoneHelper tries again on the next report.
  */
 
 const { ZigBeeDevice } = require('homey-zigbeedriver');
-const { CLUSTER } = require('zigbee-clusters');
 const availability = require('../../lib/availability');
 const IASZoneHelper = require('../../lib/IASZoneHelper');
 
@@ -81,47 +81,23 @@ class GasDetector extends ZigBeeDevice {
 
   // --- IAS Zone ----------------------------------------------------------
 
+  /**
+   * Enrollment, the read at start and both ways the status can arrive (notification and attribute
+   * report) are in IASZoneHelper, shared with the contact and rain sensors.
+   */
   async _setupIASZone(zclNode) {
-    const iasZone = zclNode.endpoints[ENDPOINT_ID].clusters[CLUSTER.IAS_ZONE.NAME];
-    if (!iasZone) {
-      this.error('[IAS] Cluster missing on endpoint 1');
-      return;
-    }
-
-    // Live zone status changes (gas detected / cleared / fault)
-    iasZone.onZoneStatusChangeNotification = ({ zoneStatus }) => {
-      this._markAliveFromAvailability?.('ias-report');
-      this.log('[IAS] Status change -- raw:', zoneStatus);
-      this._applyZoneStatus(zoneStatus);
-    };
-
-    // Re-enrollment after factory reset
-    iasZone.onZoneEnrollRequest = () => {
-      this.log('[IAS] Enroll request -- post-reset');
-      this._sendEnrollResponse(iasZone);
-    };
-
-    // Read initial state on startup
-    try {
-      const attrs = await iasZone.readAttributes(['zoneState', 'zoneStatus', 'zoneId']);
-      this.log(`[IAS] zoneState=${attrs.zoneState} zoneId=${attrs.zoneId}`);
-      if (attrs.zoneStatus !== undefined) {
-        this._applyZoneStatus(attrs.zoneStatus);
-      }
-    } catch (err) {
-      this.log('[IAS] Could not read initial attributes:', err.message);
-    }
-
-    await this._sendEnrollResponse(iasZone);
-  }
-
-  async _sendEnrollResponse(iasZone) {
-    try {
-      await iasZone.zoneEnrollResponse({ enrollResponseCode: 0x00, zoneId: IAS_ZONE_ID });
-      this.log(`[IAS] Enroll response sent (zoneId=${IAS_ZONE_ID})`);
-    } catch (err) {
-      this.error('[IAS] Enroll response failed:', err.message);
-    }
+    this._iasHelper = new IASZoneHelper(this, {
+      endpointId: ENDPOINT_ID,
+      zoneId: IAS_ZONE_ID,
+      onActivity: source => this._markAliveFromAvailability?.(source),
+      onStatus: (zoneStatus, { source }) => {
+        // While the device is not enrolled, every report makes the helper read the status again.
+        // The report that caused it is at least as recent: a stale read must not clear an alarm.
+        if (source === 'ias-report' || source === 'ias-attr') return;
+        this._applyZoneStatus(zoneStatus);
+      },
+    });
+    await this._iasHelper.init(zclNode);
   }
 
   // --- Availability --------------------------------------------------------
@@ -135,7 +111,7 @@ class GasDetector extends ZigBeeDevice {
 
   /**
    * Parse IAS zoneStatus bitmap and update capabilities.
-   * Fires flow triggers and push notification on alarm_gas transitions.
+   * Homey itself fires the alarm_gas flow cards when the value changes.
    * alarm_problem is gated by the alarm_problem_enabled setting.
    */
   _applyZoneStatus(zoneStatus) {
@@ -149,7 +125,7 @@ class GasDetector extends ZigBeeDevice {
 
     const previousGas = this.getCapabilityValue('alarm_gas');
 
-    // Only fire flows and notifications on state transitions
+    // Log state transitions only
     if (gasDetected !== previousGas) {
       this._setCapSafe('alarm_gas', gasDetected);
 
@@ -159,7 +135,7 @@ class GasDetector extends ZigBeeDevice {
         this.log('[IAS] Gas alarm OFF');
       }
     } else {
-      // Repeated report -- keep capability in sync without triggering flows
+      // Repeated report -- no change
       this._setCapSafe('alarm_gas', gasDetected);
     }
 
@@ -196,6 +172,7 @@ class GasDetector extends ZigBeeDevice {
 
   /** Idempotent cleanup - safe to call from both onUninit and onDeleted. */
   async _teardown() {
+    this._iasHelper?.dispose();
     // Restore zclNode.handleFrame to the original before our mfg-specific filter was installed.
     if (this.zclNode && this._origZclHandle !== undefined) {
       this.zclNode.handleFrame = this._origZclHandle;
