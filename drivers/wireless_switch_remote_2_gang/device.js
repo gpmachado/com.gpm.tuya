@@ -13,20 +13,20 @@
 const { ZigBeeDevice } = require('homey-zigbeedriver');
 const { CLUSTER } = require('zigbee-clusters');
 const { TimeServerBoundCluster } = require('../../lib/TimeCluster');
-const { applyBatteryAlarm, reapplyBatteryAlarm } = require('../../lib/batteryAlarm');
 
 const ACTION = { 0: 'single', 1: 'double', 2: 'long' };
 
 class WirelessSwitchRemote2Gang extends ZigBeeDevice {
 
   async onNodeInit({ zclNode }) {
-  // The node's address next to the device id of every log line: ties a Zigbee frame, a sniffer
-  // capture or a binding error to the device it came from.
-  this.log(`[Node] ieee=${this.node?.ieeeAddress ?? '-'}`);
+    // The node's address next to the device id of every log line: ties a Zigbee frame, a sniffer
+    // capture or a binding error to the device it came from.
+    this.log(`[Node] ieee=${this.node?.ieeeAddress ?? '-'}`);
 
-    // Migrate existing paired devices: add alarm_battery if missing
-    if (!this.hasCapability('alarm_battery'))
-      await this.addCapability('alarm_battery').catch(err => this.error('addCapability alarm_battery:', err));
+    // alarm_battery was dropped: Homey's guidelines allow measure_battery or alarm_battery, never
+    // both. Devices paired before keep it until removed here.
+    if (this.hasCapability('alarm_battery'))
+      await this.removeCapability('alarm_battery').catch(err => this.error('removeCapability alarm_battery:', err));
 
     // Battery level (powerConfiguration, batteryPercentageRemaining: ZCL 0-200 -> %).
     // Sleepy device: don't read on start, just parse the spontaneous reports.
@@ -35,9 +35,7 @@ class WirelessSwitchRemote2Gang extends ZigBeeDevice {
         report: 'batteryPercentageRemaining',
         reportParser: v => {
           if (typeof v !== 'number' || v > 200) return null; // 0xFF = unknown
-          const result = Math.round(v / 2);
-          applyBatteryAlarm(this, result);
-          return result;
+          return Math.round(v / 2);
         },
         getOpts: { getOnStart: false },
       });
@@ -111,13 +109,6 @@ class WirelessSwitchRemote2Gang extends ZigBeeDevice {
       timeStyle: 'medium',
     }).format(new Date());
     this.setCapabilityValue('last_click', timestamp).catch(this.error);
-  }
-
-  async onSettings({ changedKeys }) {
-    this.log('[Settings] Changed:', changedKeys);
-    if (changedKeys.includes('battery_low_threshold')) {
-      reapplyBatteryAlarm(this);
-    }
   }
 
   onDeleted() {

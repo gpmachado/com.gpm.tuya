@@ -1922,7 +1922,6 @@
       "capabilities": [
         "alarm_contact",
         "measure_battery",
-        "alarm_battery",
         "is_availability"
       ],
       "energy": {
@@ -1986,7 +1985,6 @@
       "capabilities": [
         "alarm_contact",
         "measure_battery",
-        "alarm_battery",
         "is_availability"
       ],
       "energy": {
@@ -2331,7 +2329,6 @@
         "measure_temperature",
         "measure_humidity",
         "measure_battery",
-        "alarm_battery",
         "is_availability"
       ],
       "capabilitiesOptions": {
@@ -2395,45 +2392,7 @@
             "de": "Reset 5 s gedrückt halten, bis das LCD blinkt"
           }
         }
-      },
-      "settings": [
-        {
-          "type": "group",
-          "label": {
-            "en": "Battery",
-            "de": "Batterie",
-            "es": "Batería",
-            "it": "Batteria"
-          },
-          "children": [
-            {
-              "id": "battery_low_threshold",
-              "type": "number",
-              "min": 1,
-              "max": 99,
-              "units": {
-                "en": "%",
-                "de": "%",
-                "es": "%",
-                "it": "%"
-              },
-              "label": {
-                "en": "Low battery threshold",
-                "de": "Schwellenwert für niedrigen Akkustand",
-                "es": "Umbral de batería baja",
-                "it": "Soglia batteria scarica"
-              },
-              "hint": {
-                "en": "Turn on the low-battery alert when the battery level drops below this percentage.",
-                "de": "Aktiviert die Warnung bei niedrigem Akkustand, sobald der Akkustand unter diesen Prozentsatz fällt.",
-                "es": "Activa la alerta de batería baja cuando el nivel de batería cae por debajo de este porcentaje.",
-                "it": "Attiva l'avviso di batteria scarica quando il livello scende sotto questa percentuale."
-              },
-              "value": 20
-            }
-          ]
-        }
-      ]
+      }
     },
     {
       "id": "rain_sensor",
@@ -2453,7 +2412,6 @@
       "capabilities": [
         "alarm_rain",
         "measure_battery",
-        "alarm_battery",
         "is_availability"
       ],
       "energy": {
@@ -3277,7 +3235,6 @@
         "measure_temperature",
         "measure_humidity",
         "measure_battery",
-        "alarm_battery",
         "is_availability"
       ],
       "capabilitiesOptions": {
@@ -3357,45 +3314,7 @@
             "de": "Reset 10 s gedrückt halten, bis das WLAN-Symbol blinkt"
           }
         }
-      },
-      "settings": [
-        {
-          "type": "group",
-          "label": {
-            "en": "Battery",
-            "de": "Batterie",
-            "es": "Batería",
-            "it": "Batteria"
-          },
-          "children": [
-            {
-              "id": "battery_low_threshold",
-              "type": "number",
-              "min": 1,
-              "max": 99,
-              "units": {
-                "en": "%",
-                "de": "%",
-                "es": "%",
-                "it": "%"
-              },
-              "label": {
-                "en": "Low battery threshold",
-                "de": "Schwellenwert für niedrigen Akkustand",
-                "es": "Umbral de batería baja",
-                "it": "Soglia batteria scarica"
-              },
-              "hint": {
-                "en": "Turn on the low-battery alert when the battery level drops below this percentage.",
-                "de": "Aktiviert die Warnung bei niedrigem Akkustand, sobald der Akkustand unter diesen Prozentsatz fällt.",
-                "es": "Activa la alerta de batería baja cuando el nivel de batería cae por debajo de este porcentaje.",
-                "it": "Attiva l'avviso di batteria scarica quando il livello scende sotto questa percentuale."
-              },
-              "value": 20
-            }
-          ]
-        }
-      ]
+      }
     },
     {
       "name": {
@@ -3656,7 +3575,6 @@
       ],
       "capabilities": [
         "measure_battery",
-        "alarm_battery",
         "last_button",
         "last_action",
         "last_click",
@@ -3710,45 +3628,7 @@
             "it": "Premi uno dei due pulsanti per circa 10 secondi finché il LED non inizia a lampeggiare."
           }
         }
-      },
-      "settings": [
-        {
-          "type": "group",
-          "label": {
-            "en": "Battery",
-            "de": "Batterie",
-            "es": "Batería",
-            "it": "Batteria"
-          },
-          "children": [
-            {
-              "id": "battery_low_threshold",
-              "type": "number",
-              "min": 1,
-              "max": 99,
-              "units": {
-                "en": "%",
-                "de": "%",
-                "es": "%",
-                "it": "%"
-              },
-              "label": {
-                "en": "Low battery threshold",
-                "de": "Schwellenwert für niedrigen Akkustand",
-                "es": "Umbral de batería baja",
-                "it": "Soglia batteria scarica"
-              },
-              "hint": {
-                "en": "Turn on the low-battery alert when the battery level drops below this percentage.",
-                "de": "Aktiviert die Warnung bei niedrigem Akkustand, sobald der Akkustand unter diesen Prozentsatz fällt.",
-                "es": "Activa la alerta de batería baja cuando el nivel de batería cae por debajo de este porcentaje.",
-                "it": "Attiva l'avviso di batteria scarica quando il livello scende sotto questa percentuale."
-              },
-              "value": 20
-            }
-          ]
-        }
-      ]
+      }
     },
     {
       "platforms": [

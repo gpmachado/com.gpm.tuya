@@ -14,7 +14,7 @@
  *
  * IAS Zone zoneStatus bitmap (ZCL spec 8.2.2.2.1.6):
  *   Bit 0 (0x0001) alarm1   -> alarm_rain (raining = true)
- *   Bit 3 (0x0008) battery  -> alarm_battery (low battery = true)
+ *   Bit 3 (0x0008) battery  -> logged only (the driver has measure_battery)
  *
  * Dry delay: the plate flickers between wet and dry while drops land on it
  * (field log: 9 changes in 13 s). alarm_rain turns on at once and only turns
@@ -61,6 +61,11 @@ class RainSensorDevice extends ZigBeeDevice {
     // The node's address next to the device id of every log line: ties a Zigbee frame, a sniffer
     // capture or a binding error to the device it came from.
     this.log(`[Node] ieee=${this.node?.ieeeAddress ?? '-'}`);
+
+    // alarm_battery was dropped: Homey's guidelines allow measure_battery or alarm_battery, never
+    // both. Devices paired before keep it until removed here.
+    if (this.hasCapability('alarm_battery'))
+      await this.removeCapability('alarm_battery').catch(err => this.error('removeCapability alarm_battery:', err));
     this._zclNode = zclNode;
     this._batteryReportingConfigured = false;
     this._batteryReportingConfiguring = false;
@@ -191,7 +196,6 @@ class RainSensorDevice extends ZigBeeDevice {
     this.log(`[IAS] raining=${raining} batteryLow=${batteryLow} (0x${bitmap.toString(16).padStart(4, '0')})`);
 
     this._applyRain(raining);
-    this._setCapSafe('alarm_battery', batteryLow);
   }
 
   /**
