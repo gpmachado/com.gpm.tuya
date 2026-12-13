@@ -63,14 +63,12 @@ class TempHumidClock extends TuyaSpecificClusterDevice {
       this.processDatapoint(value);
     });
 
-    // Heartbeat = device is awake. Keep this passive: the device asks for time
+    // MCU version response (0x11): the answer to the handshake's mcuVersionRequest, also sent on
+    // wake. Used only as a sign the device is awake. Keep this passive: the device asks for time
     // when it needs it, and extra commands during rejoin can miss the wake window.
-    tuyaCluster.on('heartbeat', async heartbeat => {
-      const status = heartbeat.status || 0;
-      const value = heartbeat.value || 0;
-      const marker = heartbeat.marker || 0;
-      this.log(`Heartbeat [${status},${value},0x${marker.toString(16)}]`);
-      this._markAliveFromAvailability?.('tuya-heartbeat');
+    tuyaCluster.on('mcuVersionResponse', async ({ payload }) => {
+      this.log(`MCU version response [${payload?.toString('hex') ?? '-'}]`);
+      this._markAliveFromAvailability?.('tuya-mcu-version');
     });
 
     // Device requests time sync - respond immediately
@@ -204,11 +202,12 @@ class TempHumidClock extends TuyaSpecificClusterDevice {
     this._lastClockHandshakeAt = now;
 
     const tuyaCluster = this.zclNode?.endpoints?.[1]?.clusters?.tuya;
-    if (!tuyaCluster?.dataQuery || !tuyaCluster?.gatewayStatus) return;
+    if (!tuyaCluster?.dataQuery || !tuyaCluster?.mcuVersionRequest) return;
 
     await tuyaCluster.dataQuery({});
     await new Promise(resolve => this.homey.setTimeout(resolve, 300));
-    await tuyaCluster.gatewayStatus({ payload: Buffer.from([0x00, 0x36]) });
+    // mcuVersionRequest (0x10), as the Tuya hub sends after the time sync (_TZE200_cirvgep4 sniff).
+    await tuyaCluster.mcuVersionRequest({ payload: Buffer.from([0x00, 0x36]) });
     this.log(`Clock handshake sent (${reason})`);
   }
 

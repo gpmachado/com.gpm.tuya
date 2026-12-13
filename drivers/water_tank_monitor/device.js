@@ -43,7 +43,7 @@ class WaterTankMonitorDevice extends TuyaSpecificClusterDevice {
     this._lastPublished = {};
     this._onDataPoint = this._handleDataPoint.bind(this);
 
-    for (const event of ['datapoint', 'reporting', 'response', 'reportingConfiguration']) {
+    for (const event of ['datapoint', 'reporting', 'response', 'activeStatusReport']) {
       tuyaCluster.on(event, this._onDataPoint);
     }
 
@@ -276,7 +276,7 @@ class WaterTankMonitorDevice extends TuyaSpecificClusterDevice {
   async _teardown() {
     const tuyaCluster = this.zclNode?.endpoints?.[this.tuyaEndpoint]?.clusters?.tuya;
     if (tuyaCluster && this._onDataPoint) {
-      for (const event of ['datapoint', 'reporting', 'response', 'reportingConfiguration']) {
+      for (const event of ['datapoint', 'reporting', 'response', 'activeStatusReport']) {
         tuyaCluster.removeListener(event, this._onDataPoint);
       }
     }
