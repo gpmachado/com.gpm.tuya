@@ -45,7 +45,7 @@ class TempHumidClock extends TuyaSpecificClusterDevice {
         onReadAttributes: () => this._handleZclTimeRead(),
         getTimeZone: () => this.homey.clock.getTimezone(),
       }));
-    } catch {}
+    } catch { /* best-effort: only silences binding_unavailable logs */ }
 
     const tuyaCluster = zclNode.endpoints[1].clusters.tuya;
 

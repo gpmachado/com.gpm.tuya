@@ -32,7 +32,7 @@ class WaterTankMonitorDevice extends TuyaSpecificClusterDevice {
     // A 12-hour timeout avoids treating normal end-device silence as offline.
     this._availability = await availability.install(this, { timeout: 12 * 60 * 60 * 1000, flows: false });
 
-    try { this.zclNode?.endpoints?.[this.tuyaEndpoint]?.bind('time', new TimeServerBoundCluster({ getTimeZone: () => this.homey.clock.getTimezone() })); } catch {}
+    try { this.zclNode?.endpoints?.[this.tuyaEndpoint]?.bind('time', new TimeServerBoundCluster({ getTimeZone: () => this.homey.clock.getTimezone() })); } catch { /* best-effort: only silences binding_unavailable logs */ }
 
     const tuyaCluster = this.zclNode?.endpoints?.[this.tuyaEndpoint]?.clusters?.tuya;
     if (!tuyaCluster) {

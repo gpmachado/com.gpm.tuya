@@ -73,7 +73,7 @@ class PowerStripDevice extends TuyaZclBase {
           if (zclNode.endpoints[ep]) {
             zclNode.endpoints[ep].bind('time', new TimeServerBoundCluster({ getTimeZone: () => this.homey.clock.getTimezone() }));
           }
-        } catch {}
+        } catch { /* best-effort: only silences binding_unavailable logs */ }
       }
 
       // Silence unknown-command noise from secondary on/off endpoints
@@ -86,7 +86,7 @@ class PowerStripDevice extends TuyaZclBase {
         return typeof this._origHandleFrame === 'function' ? this._origHandleFrame(ep, cl, frame, meta) : false;
       };
       for (const ep of [1, 2, 3, 4, 5]) {
-        try { if (zclNode.endpoints[ep]) zclNode.endpoints[ep].bind(CLUSTER.ON_OFF.NAME, silent); } catch {}
+        try { if (zclNode.endpoints[ep]) zclNode.endpoints[ep].bind(CLUSTER.ON_OFF.NAME, silent); } catch { /* best-effort: only silences binding_unavailable logs */ }
       }
 
       // Reduce heartbeat traffic - deferred 30 s to let mesh stabilise after restart
@@ -164,7 +164,7 @@ class PowerStripDevice extends TuyaZclBase {
 
   // -- Settings write ---------------------------------------------------------
 
-  async onSettings({ oldSettings, newSettings, changedKeys }) {
+  async onSettings({ newSettings, changedKeys }) {
     for (const key of changedKeys) {
       const value = newSettings[key];
       switch (key) {

@@ -50,7 +50,7 @@ class LCDTempHumidSensor extends ZigBeeDevice {
 
     // Silence ZCL time cluster frames (device probes coordinator's time cluster;
     // not used here - suppress binding_unavailable log noise)
-    try { zclNode.endpoints[1].bind('time', new TimeServerBoundCluster({ getTimeZone: () => this.homey.clock.getTimezone() })); } catch {}
+    try { zclNode.endpoints[1].bind('time', new TimeServerBoundCluster({ getTimeZone: () => this.homey.clock.getTimezone() })); } catch { /* best-effort: only silences binding_unavailable logs */ }
 
     this.log(`${DRIVER_NAME} - ready`);
   }
@@ -134,7 +134,7 @@ class LCDTempHumidSensor extends ZigBeeDevice {
    * @param {Object} params.newSettings
    * @param {string[]} params.changedKeys
    */
-  async onSettings({ oldSettings, newSettings, changedKeys }) {
+  async onSettings({ changedKeys }) {
     this.log('[Settings] Changed:', changedKeys);
 
     if (changedKeys.includes('battery_low_threshold')) {

@@ -17,7 +17,7 @@ class switch_1_ch extends TuyaZclBase {
     // The node's address next to the device id of every log line: ties a Zigbee frame, a sniffer
     // capture or a binding error to the device it came from.
     this.log(`[Node] ieee=${this.getData()?.ieeeAddress ?? '-'} nwk=${this.node?.networkAddress ?? '-'}`);
-    try { if (zclNode.endpoints[1]?.clusters?.basic) zclNode.endpoints[1].bind('basic', new BasicSilentBoundCluster()); } catch {}
+    try { if (zclNode.endpoints[1]?.clusters?.basic) zclNode.endpoints[1].bind('basic', new BasicSilentBoundCluster()); } catch { /* best-effort: only silences binding_unavailable logs */ }
     this._bindTimeServerCluster(zclNode);
 
     this._endpoint  = 1;
@@ -98,7 +98,7 @@ class switch_1_ch extends TuyaZclBase {
   // Settings write
   // ---------------------------------------------------------------------------
 
-  async onSettings({ oldSettings, newSettings, changedKeys }) {
+  async onSettings({ newSettings, changedKeys }) {
     for (const key of changedKeys.filter(k => !k.endsWith('_current'))) {
       const value = newSettings[key];
 
