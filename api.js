@@ -26,9 +26,8 @@ module.exports = {
 
         const data = device.getData?.() || {};
         const settings = device.getSettings?.() || {};
-        const physicalId = data.ieeeAddress
-          || settings.zb_ieee_address
-          || device.getId();
+        // Only the node object has the IEEE address (getData() holds a token, no zb_* settings).
+        const physicalId = device.node?.ieeeAddress || device.getId();
         const fullStats = manager.getMessageStats();
         const stats = {
           mode: fullStats.mode,
