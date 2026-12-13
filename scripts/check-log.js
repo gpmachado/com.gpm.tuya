@@ -42,8 +42,8 @@ if (version?.[2] === 'off') add('WARN', 'frames', 'ZCL_DEBUG is off, so the time
 // -- start-up of each device -------------------------------------------------------------------------
 const started = devices.filter(d => d.lines.some(l => /ZigBeeDevice has been initialized/.test(l.msg)));
 add(started.length ? 'PASS' : 'FAIL', 'devices start', started.length ? `${plural(started.length, 'device')}: ${[...new Set(started.map(d => d.driver))].join(', ')}` : 'no device initialized');
-const noNode = started.filter(d => !d.lines.some(l => /^\[Node\] ieee=\S+ nwk=\S+/.test(l.msg)));
-add(noNode.length ? 'WARN' : 'PASS', 'node address logged', noNode.length ? `no [Node] line for ${noNode.map(d => d.name).join(', ')}` : 'every device logged its ieee and nwk');
+const noNode = started.filter(d => !d.lines.some(l => /^\[Node\] ieee=\S+/.test(l.msg)));
+add(noNode.length ? 'WARN' : 'PASS', 'node address logged', noNode.length ? `no [Node] line for ${noNode.map(d => d.name).join(', ')}` : 'every device logged its ieee address');
 
 const failedInstall = lines.filter(l => /\[Availability\] Installation failed|node\.handleFrame already hooked/.test(l.msg));
 add(failedInstall.length ? 'FAIL' : 'PASS', 'availability installs', failedInstall.length ? failedInstall[0].msg.slice(0, 140) : `${lines.filter(l => /\[Availability\] (Passive monitoring enabled|Monitoring enabled)/.test(l.msg)).length} managers installed`);

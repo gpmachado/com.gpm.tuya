@@ -88,7 +88,7 @@ class DoorWindowSensorDevice extends ZigBeeDevice {
     this.log(`${DRIVER_NAME} v${APP_VERSION} - init`);
     // The node's address next to the device id of every log line: ties a Zigbee frame, a sniffer
     // capture or a binding error to the device it came from.
-    this.log(`[Node] ieee=${this.getData()?.ieeeAddress ?? '-'} nwk=${this.node?.networkAddress ?? '-'}`);
+    this.log(`[Node] ieee=${this.node?.ieeeAddress ?? '-'}`);
     this._zclNode = zclNode;
     this._batteryReportingConfigured = false;
     this._batteryReportingConfiguring = false;

@@ -73,7 +73,7 @@ class EkazaSiren extends TuyaSpecificClusterDevice {
     try { zclNode.endpoints[1].bind('time', new TimeServerBoundCluster({ getTimeZone: () => this.homey.clock.getTimezone() })); } catch { /* best-effort: only silences binding_unavailable logs */ }
     // The node's address next to the device id of every log line: ties a Zigbee frame, a sniffer
     // capture or a binding error to the device it came from.
-    this.log(`[Node] ieee=${this.getData()?.ieeeAddress ?? '-'} nwk=${this.node?.networkAddress ?? '-'}`);
+    this.log(`[Node] ieee=${this.node?.ieeeAddress ?? '-'}`);
 
     this._alarmAutoResetTimer = null;
 

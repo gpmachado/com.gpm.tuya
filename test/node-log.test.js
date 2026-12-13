@@ -2,7 +2,7 @@
 
 // Run: npm test   (plain node, no Homey needed)
 //
-// Every driver logs "[Node] ieee=... nwk=..." in onNodeInit. device.log prefixes each line with the
+// Every driver logs "[Node] ieee=..." in onNodeInit. device.log prefixes each line with the
 // device id, so this line is what ties a frame, a sniffer capture or a binding error to a device
 // (PORTAR_MELHORIAS_SONOFF.md, item 5). There is no common base class, so each driver carries the
 // line, and this test fails if a new driver forgets it.
@@ -35,10 +35,10 @@ const run = ctx => {
   return out[0];
 };
 assert.strictEqual(
-  run({ getData: () => ({ ieeeAddress: 'a4:c1:38:ae:07:6a:93:20' }), node: { networkAddress: 39004 } }),
-  '[Node] ieee=a4:c1:38:ae:07:6a:93:20 nwk=39004',
+  // Homey gives the address only on the node object (getData() holds a token).
+  run({ getData: () => ({ token: 'x' }), node: { ieeeAddress: 'a4:c1:38:ae:07:6a:93:20' } }),
+  '[Node] ieee=a4:c1:38:ae:07:6a:93:20',
 );
-assert.strictEqual(run({ getData: () => ({}), node: undefined }), '[Node] ieee=- nwk=-', 'missing data must not throw');
-assert.strictEqual(run({ getData: () => undefined }), '[Node] ieee=- nwk=-', 'missing getData() result must not throw');
+assert.strictEqual(run({ node: undefined }), '[Node] ieee=-', 'missing node must not throw');
 
-console.log(`node log OK: ${checked} drivers log [Node] ieee/nwk, missing data shows '-'`);
+console.log(`node log OK: ${checked} drivers log [Node] ieee, a missing node shows '-'`);

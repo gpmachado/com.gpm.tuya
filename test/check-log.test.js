@@ -36,12 +36,12 @@ const timeLine = (sec, offsetHours) => {
 const goodLog = ({ offsetHours = -3 } = {}) => [
   `${iso(0)} [log] [MyTuyaApp] My Tuya Devices v1.0.2 started (ZCL_DEBUG on)`,
   relay(1, 'ZigBeeDevice has been initialized { firstInit: false, isSubDevice: false }'),
-  relay(1, '[Node] ieee=00:00:00:00:00:00:00:01 nwk=1111'),
+  relay(1, '[Node] ieee=00:00:00:00:00:00:00:01'),
   relay(2, '[Availability] Passive monitoring enabled'),
   siren(1, 'ZigBeeDevice has been initialized { firstInit: false, isSubDevice: false }'),
-  siren(1, '[Node] ieee=00:00:00:00:00:00:00:02 nwk=2222'),
+  siren(1, '[Node] ieee=00:00:00:00:00:00:00:02'),
   remote(1, 'ZigBeeDevice has been initialized { firstInit: false, isSubDevice: false }'),
-  remote(1, '[Node] ieee=00:00:00:00:00:00:00:03 nwk=3333'),
+  remote(1, '[Node] ieee=00:00:00:00:00:00:00:03'),
   // five failed sends in a row -> unavailable, then the first frame brings it back
   ...[1, 2, 3, 4, 5].map(n => relay(400 + n, `[Availability] Send failed (${n}/5): Could not reach device. Is it powered on?`)),
   relay(405.2, '[Availability] Unavailable: No response to commands'),
