@@ -1,0 +1,17 @@
+{
+  "id": "switch_mode_current",
+  "type": "label",
+  "label": {
+    "en": "Current Mode",
+    "es": "Modo actual",
+    "it": "Modalità attuale",
+    "de": "Aktueller Modus"
+  },
+  "hint": {
+    "en": "Read from device",
+    "es": "Leído del dispositivo",
+    "it": "Letto dal dispositivo",
+    "de": "Vom Gerät gelesen"
+  },
+  "value": "-"
+}

@@ -1635,6 +1635,226 @@
         ]
       },
       {
+        "id": "switch_2_gang_availability_turned_on",
+        "title": {
+          "en": "Became available",
+          "de": "Wurde verfügbar",
+          "es": "Pasó a estar disponible",
+          "it": "Disponibile"
+        },
+        "hint": {
+          "en": "Fires when this device becomes available.",
+          "de": "Wird ausgelöst, wenn dieses Gerät verfügbar wird.",
+          "es": "Se activa cuando este dispositivo pasa a estar disponible.",
+          "it": "Si attiva quando questo dispositivo diventa disponibile."
+        },
+        "tokens": [
+          {
+            "name": "device_name",
+            "type": "string",
+            "title": {
+              "en": "Device name",
+              "de": "Gerätename",
+              "es": "Nombre del dispositivo",
+              "it": "Nome del dispositivo"
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "string",
+            "title": {
+              "en": "Timestamp",
+              "de": "Zeitstempel",
+              "es": "Marca de tiempo",
+              "it": "Data e ora"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switch_2_gang"
+          }
+        ]
+      },
+      {
+        "id": "switch_2_gang_availability_turned_off",
+        "title": {
+          "en": "Became unavailable",
+          "de": "Wurde nicht verfügbar",
+          "es": "Pasó a no estar disponible",
+          "it": "Non più disponibile"
+        },
+        "hint": {
+          "en": "Fires when this device becomes unavailable.",
+          "de": "Wird ausgelöst, wenn dieses Gerät nicht mehr verfügbar ist.",
+          "es": "Se activa cuando este dispositivo deja de estar disponible.",
+          "it": "Si attiva quando questo dispositivo non è più disponibile."
+        },
+        "tokens": [
+          {
+            "name": "device_name",
+            "type": "string",
+            "title": {
+              "en": "Device name",
+              "de": "Gerätename",
+              "es": "Nombre del dispositivo",
+              "it": "Nome del dispositivo"
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "string",
+            "title": {
+              "en": "Timestamp",
+              "de": "Zeitstempel",
+              "es": "Marca de tiempo",
+              "it": "Data e ora"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switch_2_gang"
+          }
+        ]
+      },
+      {
+        "id": "switch_2_gang_device_rejoined",
+        "title": {
+          "en": "Reconnected after power cut",
+          "de": "Nach Stromausfall wieder verbunden",
+          "es": "Reconectado tras un corte de energía",
+          "it": "Riconnesso dopo un'interruzione di corrente"
+        },
+        "hint": {
+          "en": "Fires when this device reconnects to the Zigbee network after a power cut.",
+          "de": "Wird ausgelöst, wenn sich dieses Gerät nach einem Stromausfall erneut mit dem Zigbee-Netzwerk verbindet.",
+          "es": "Se activa cuando este dispositivo se reconecta a la red Zigbee tras un corte de energía.",
+          "it": "Si attiva quando questo dispositivo si riconnette alla rete Zigbee dopo un'interruzione di corrente."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switch_2_gang"
+          }
+        ]
+      },
+      {
+        "id": "switch_3_gang_availability_turned_on",
+        "title": {
+          "en": "Became available",
+          "de": "Wurde verfügbar",
+          "es": "Pasó a estar disponible",
+          "it": "Disponibile"
+        },
+        "hint": {
+          "en": "Fires when this device becomes available.",
+          "de": "Wird ausgelöst, wenn dieses Gerät verfügbar wird.",
+          "es": "Se activa cuando este dispositivo pasa a estar disponible.",
+          "it": "Si attiva quando questo dispositivo diventa disponibile."
+        },
+        "tokens": [
+          {
+            "name": "device_name",
+            "type": "string",
+            "title": {
+              "en": "Device name",
+              "de": "Gerätename",
+              "es": "Nombre del dispositivo",
+              "it": "Nome del dispositivo"
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "string",
+            "title": {
+              "en": "Timestamp",
+              "de": "Zeitstempel",
+              "es": "Marca de tiempo",
+              "it": "Data e ora"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switch_3_gang"
+          }
+        ]
+      },
+      {
+        "id": "switch_3_gang_availability_turned_off",
+        "title": {
+          "en": "Became unavailable",
+          "de": "Wurde nicht verfügbar",
+          "es": "Pasó a no estar disponible",
+          "it": "Non più disponibile"
+        },
+        "hint": {
+          "en": "Fires when this device becomes unavailable.",
+          "de": "Wird ausgelöst, wenn dieses Gerät nicht mehr verfügbar ist.",
+          "es": "Se activa cuando este dispositivo deja de estar disponible.",
+          "it": "Si attiva quando questo dispositivo non è più disponibile."
+        },
+        "tokens": [
+          {
+            "name": "device_name",
+            "type": "string",
+            "title": {
+              "en": "Device name",
+              "de": "Gerätename",
+              "es": "Nombre del dispositivo",
+              "it": "Nome del dispositivo"
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "string",
+            "title": {
+              "en": "Timestamp",
+              "de": "Zeitstempel",
+              "es": "Marca de tiempo",
+              "it": "Data e ora"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switch_3_gang"
+          }
+        ]
+      },
+      {
+        "id": "switch_3_gang_device_rejoined",
+        "title": {
+          "en": "Reconnected after power cut",
+          "de": "Nach Stromausfall wieder verbunden",
+          "es": "Reconectado tras un corte de energía",
+          "it": "Riconnesso dopo un'interruzione di corrente"
+        },
+        "hint": {
+          "en": "Fires when this device reconnects to the Zigbee network after a power cut.",
+          "de": "Wird ausgelöst, wenn sich dieses Gerät nach einem Stromausfall erneut mit dem Zigbee-Netzwerk verbindet.",
+          "es": "Se activa cuando este dispositivo se reconecta a la red Zigbee tras un corte de energía.",
+          "it": "Si attiva quando questo dispositivo si riconnette alla rete Zigbee dopo un'interruzione di corrente."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switch_3_gang"
+          }
+        ]
+      },
+      {
         "id": "temphumidclock_availability_turned_on",
         "title": {
           "en": "Became available",
@@ -3179,10 +3399,16 @@
           "_TZ3000_oex7egmt",
           "_TZ3000_tqlv4ug4",
           "_TZ3000_4rbqgcuv",
-          "_TZ3000_46t1rvdu"
+          "_TZ3000_46t1rvdu",
+          "_TZ3000_m9af2l6g",
+          "_TZ3000_majwnphg",
+          "_TZ3000_6axxqqi2",
+          "_TZ3000_qmi1cfuq",
+          "_TZ3000_ji4araar"
         ],
         "productId": [
-          "TS0001"
+          "TS0001",
+          "TS0011"
         ],
         "endpoints": {
           "1": {
@@ -3207,6 +3433,946 @@
             "es": "Mantén pulsado el botón lateral de reinicio ~10 segundos, O enciende/apaga el interruptor conectado 5 veces, hasta que el LED parpadee rápidamente.",
             "it": "Tieni premuto il pulsante laterale di reset per ~10 secondi, OPPURE accendi/spegni l'interruttore collegato 5 volte, finché il LED lampeggia rapidamente.",
             "de": "Halte die seitliche Reset-Taste ~10 Sekunden gedrückt, ODER schalte den angeschlossenen Schalter 5-mal ein/aus, bis die LED schnell blinkt."
+          }
+        }
+      }
+    },
+    {
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "images": {
+        "xlarge": "/drivers/switch_2_gang/assets/images/xlarge.png",
+        "large": "/drivers/switch_2_gang/assets/images/large.png",
+        "small": "/drivers/switch_2_gang/assets/images/small.png"
+      },
+      "id": "switch_2_gang",
+      "name": {
+        "en": "2CH Relay Module",
+        "es": "Módulo relé 2 canales",
+        "it": "Modulo relè 2 canali",
+        "de": "2-Kanal-Relaismodul"
+      },
+      "class": "socket",
+      "capabilities": [
+        "onoff",
+        "is_availability"
+      ],
+      "energy": {
+        "approximation": {
+          "usageOn": 0,
+          "usageOff": 0
+        }
+      },
+      "settings": [
+        {
+          "id": "device_siblings_info",
+          "type": "label",
+          "label": {
+            "en": "Connected Switches",
+            "es": "Interruptores conectados",
+            "it": "Interruttori collegati",
+            "de": "Verbundene Schalter"
+          },
+          "hint": {
+            "en": "Other switches sharing this physical board",
+            "es": "Otros interruptores que comparten esta placa física",
+            "it": "Altri interruttori che condividono questa scheda fisica",
+            "de": "Andere Schalter, die diese physische Platine teilen"
+          },
+          "value": "-"
+        },
+        {
+          "id": "power_on_global",
+          "type": "dropdown",
+          "label": {
+            "en": "Power-On Behavior (All Gangs)",
+            "es": "Comportamiento al encender (todos los grupos)",
+            "it": "Comportamento all'accensione (tutti i gruppi)",
+            "de": "Einschaltverhalten (alle Gruppen)"
+          },
+          "value": "lastState",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "Always On",
+                "es": "Siempre encendido",
+                "it": "Sempre acceso",
+                "de": "Immer ein"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Always Off",
+                "es": "Siempre apagado",
+                "it": "Sempre spento",
+                "de": "Immer aus"
+              }
+            },
+            {
+              "id": "lastState",
+              "label": {
+                "en": "Last State",
+                "es": "Último estado",
+                "it": "Ultimo stato",
+                "de": "Letzter Zustand"
+              }
+            }
+          ]
+        },
+        {
+          "id": "power_on_global_current",
+          "type": "label",
+          "label": {
+            "en": "Power-On Global (current)",
+            "es": "Encendido global (actual)",
+            "it": "Accensione globale (attuale)",
+            "de": "Globales Einschalten (aktuell)"
+          },
+          "value": "-"
+        },
+        {
+          "id": "switch_mode",
+          "type": "dropdown",
+          "label": {
+            "en": "Switch Mode",
+            "es": "Modo del interruptor",
+            "it": "Modalità interruttore",
+            "de": "Schaltmodus"
+          },
+          "hint": {
+            "en": "Physical button behavior. In Momentary mode, holding the button for several seconds puts the switch in pairing mode: it leaves Homey and must be paired again.",
+            "es": "Comportamiento del botón físico. En modo momentáneo, mantener el botón pulsado varios segundos pone el interruptor en modo de emparejamiento: sale de Homey y hay que emparejarlo de nuevo.",
+            "it": "Comportamento del pulsante fisico. In modalità momentanea, tenere premuto il pulsante per alcuni secondi mette l'interruttore in modalità di abbinamento: esce da Homey e va abbinato di nuovo.",
+            "de": "Verhalten der physischen Taste. Im Momentan-Modus versetzt langes Drücken der Taste (einige Sekunden) den Schalter in den Kopplungsmodus: Er verlässt Homey und muss neu gekoppelt werden."
+          },
+          "value": "toggle",
+          "values": [
+            {
+              "id": "toggle",
+              "label": {
+                "en": "Toggle (Standard)",
+                "es": "Alternante (estándar)",
+                "it": "Alternante (standard)",
+                "de": "Umschalten (Standard)"
+              }
+            },
+            {
+              "id": "momentary",
+              "label": {
+                "en": "Momentary (Pulse)",
+                "es": "Momentáneo (pulso)",
+                "it": "Momentaneo (impulso)",
+                "de": "Momentan (Impuls)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "switch_mode_current",
+          "type": "label",
+          "label": {
+            "en": "Current Mode",
+            "es": "Modo actual",
+            "it": "Modalità attuale",
+            "de": "Aktueller Modus"
+          },
+          "hint": {
+            "en": "Read from device",
+            "es": "Leído del dispositivo",
+            "it": "Letto dal dispositivo",
+            "de": "Vom Gerät gelesen"
+          },
+          "value": "-"
+        },
+        {
+          "id": "power_on_gang1",
+          "type": "dropdown",
+          "label": {
+            "en": "Power-On Gang 1",
+            "es": "Encendido grupo 1",
+            "it": "Accensione gruppo 1",
+            "de": "Einschalten Gruppe 1"
+          },
+          "value": "lastState",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "Always On",
+                "es": "Siempre encendido",
+                "it": "Sempre acceso",
+                "de": "Immer ein"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Always Off",
+                "es": "Siempre apagado",
+                "it": "Sempre spento",
+                "de": "Immer aus"
+              }
+            },
+            {
+              "id": "lastState",
+              "label": {
+                "en": "Last State",
+                "es": "Último estado",
+                "it": "Ultimo stato",
+                "de": "Letzter Zustand"
+              }
+            }
+          ]
+        },
+        {
+          "id": "power_on_gang1_current",
+          "type": "label",
+          "label": {
+            "en": "Power-On Gang 1 (current)",
+            "es": "Encendido grupo 1 (actual)",
+            "it": "Accensione gruppo 1 (attuale)",
+            "de": "Einschalten Gruppe 1 (aktuell)"
+          },
+          "value": "-"
+        },
+        {
+          "id": "power_on_gang2",
+          "type": "dropdown",
+          "label": {
+            "en": "Power-On Gang 2",
+            "es": "Encendido grupo 2",
+            "it": "Accensione gruppo 2",
+            "de": "Einschalten Gruppe 2"
+          },
+          "value": "lastState",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "Always On",
+                "es": "Siempre encendido",
+                "it": "Sempre acceso",
+                "de": "Immer ein"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Always Off",
+                "es": "Siempre apagado",
+                "it": "Sempre spento",
+                "de": "Immer aus"
+              }
+            },
+            {
+              "id": "lastState",
+              "label": {
+                "en": "Last State",
+                "es": "Último estado",
+                "it": "Ultimo stato",
+                "de": "Letzter Zustand"
+              }
+            }
+          ]
+        },
+        {
+          "id": "power_on_gang2_current",
+          "type": "label",
+          "label": {
+            "en": "Power-On Gang 2 (current)",
+            "es": "Encendido grupo 2 (actual)",
+            "it": "Accensione gruppo 2 (attuale)",
+            "de": "Einschalten Gruppe 2 (aktuell)"
+          },
+          "value": "-"
+        }
+      ],
+      "zigbee": {
+        "manufacturerName": [
+          "_TZ3000_bvrlqyj7",
+          "_TZ3000_7ed9cqgi",
+          "_TZ3000_lmlsduws",
+          "_TZ3000_qaa59zqd",
+          "_TZ3000_ruxexjfz",
+          "_TZ3000_jl7qyupf"
+        ],
+        "productId": [
+          "TS0002",
+          "TS0012"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              3,
+              4,
+              5,
+              6,
+              57344,
+              57345
+            ],
+            "bindings": [
+              6
+            ]
+          },
+          "2": {
+            "clusters": [
+              4,
+              5,
+              6,
+              57345
+            ],
+            "bindings": [
+              6
+            ]
+          }
+        },
+        "devices": {
+          "secondSwitch": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "2CH Relay Module - Channel 2",
+              "es": "Módulo relé 2 canales - Canal 2",
+              "it": "Modulo relè 2 canali - Canale 2",
+              "de": "2-Kanal-Relaismodul - Kanal 2"
+            },
+            "energy": {
+              "approximation": {
+                "usageOn": 0,
+                "usageOff": 0
+              }
+            },
+            "settings": [
+              {
+                "id": "device_siblings_info",
+                "type": "label",
+                "label": {
+                  "en": "Connected Switches",
+                  "es": "Interruptores conectados",
+                  "it": "Interruttori collegati",
+                  "de": "Verbundene Schalter"
+                },
+                "hint": {
+                  "en": "Other switches sharing this physical board",
+                  "es": "Otros interruptores que comparten esta placa física",
+                  "it": "Altri interruttori che condividono questa scheda fisica",
+                  "de": "Andere Schalter, die diese physische Platine teilen"
+                },
+                "value": "-"
+              },
+              {
+                "id": "power_on_gang2",
+                "type": "dropdown",
+                "label": {
+                  "en": "Power-On Gang 2",
+                  "es": "Encendido grupo 2",
+                  "it": "Accensione gruppo 2",
+                  "de": "Einschalten Gruppe 2"
+                },
+                "value": "lastState",
+                "values": [
+                  {
+                    "id": "on",
+                    "label": {
+                      "en": "Always On",
+                      "es": "Siempre encendido",
+                      "it": "Sempre acceso",
+                      "de": "Immer ein"
+                    }
+                  },
+                  {
+                    "id": "off",
+                    "label": {
+                      "en": "Always Off",
+                      "es": "Siempre apagado",
+                      "it": "Sempre spento",
+                      "de": "Immer aus"
+                    }
+                  },
+                  {
+                    "id": "lastState",
+                    "label": {
+                      "en": "Last State",
+                      "es": "Último estado",
+                      "it": "Ultimo stato",
+                      "de": "Letzter Zustand"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "power_on_gang2_current",
+                "type": "label",
+                "label": {
+                  "en": "Power-On Gang 2 (current)",
+                  "es": "Encendido grupo 2 (actual)",
+                  "it": "Accensione gruppo 2 (attuale)",
+                  "de": "Einschalten Gruppe 2 (aktuell)"
+                },
+                "value": "-"
+              }
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/switch_2_gang/assets/icon.svg",
+          "instruction": {
+            "en": "Press and hold the side reset button for ~10 seconds, OR switch the connected wall switch on/off 5 times, until the LED blinks rapidly. 2 tiles will be created.",
+            "es": "Mantén pulsado el botón lateral de reinicio ~10 segundos, O enciende/apaga el interruptor conectado 5 veces, hasta que el LED parpadee rápidamente. Se crearán 2 mosaicos.",
+            "it": "Tieni premuto il pulsante laterale di reset per ~10 secondi, OPPURE accendi/spegni l'interruttore collegato 5 volte, finché il LED lampeggia rapidamente. Verranno creati 2 riquadri.",
+            "de": "Halte die seitliche Reset-Taste ~10 Sekunden gedrückt, ODER schalte den angeschlossenen Schalter 5-mal ein/aus, bis die LED schnell blinkt. Es werden 2 Kacheln erstellt."
+          }
+        }
+      }
+    },
+    {
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "images": {
+        "xlarge": "/drivers/switch_3_gang/assets/images/xlarge.png",
+        "large": "/drivers/switch_3_gang/assets/images/large.png",
+        "small": "/drivers/switch_3_gang/assets/images/small.png"
+      },
+      "id": "switch_3_gang",
+      "name": {
+        "en": "3CH Relay Module",
+        "es": "Módulo relé 3 canales",
+        "it": "Modulo relè 3 canali",
+        "de": "3-Kanal-Relaismodul"
+      },
+      "class": "socket",
+      "capabilities": [
+        "onoff",
+        "is_availability"
+      ],
+      "energy": {
+        "approximation": {
+          "usageOn": 0,
+          "usageOff": 0
+        }
+      },
+      "settings": [
+        {
+          "id": "device_siblings_info",
+          "type": "label",
+          "label": {
+            "en": "Connected Switches",
+            "es": "Interruptores conectados",
+            "it": "Interruttori collegati",
+            "de": "Verbundene Schalter"
+          },
+          "hint": {
+            "en": "Other switches sharing this physical board",
+            "es": "Otros interruptores que comparten esta placa física",
+            "it": "Altri interruttori che condividono questa scheda fisica",
+            "de": "Andere Schalter, die diese physische Platine teilen"
+          },
+          "value": "-"
+        },
+        {
+          "id": "power_on_global",
+          "type": "dropdown",
+          "label": {
+            "en": "Power-On Behavior (All Gangs)",
+            "es": "Comportamiento al encender (todos los grupos)",
+            "it": "Comportamento all'accensione (tutti i gruppi)",
+            "de": "Einschaltverhalten (alle Gruppen)"
+          },
+          "value": "lastState",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "Always On",
+                "es": "Siempre encendido",
+                "it": "Sempre acceso",
+                "de": "Immer ein"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Always Off",
+                "es": "Siempre apagado",
+                "it": "Sempre spento",
+                "de": "Immer aus"
+              }
+            },
+            {
+              "id": "lastState",
+              "label": {
+                "en": "Last State",
+                "es": "Último estado",
+                "it": "Ultimo stato",
+                "de": "Letzter Zustand"
+              }
+            }
+          ]
+        },
+        {
+          "id": "power_on_global_current",
+          "type": "label",
+          "label": {
+            "en": "Power-On Global (current)",
+            "es": "Encendido global (actual)",
+            "it": "Accensione globale (attuale)",
+            "de": "Globales Einschalten (aktuell)"
+          },
+          "value": "-"
+        },
+        {
+          "id": "switch_mode",
+          "type": "dropdown",
+          "label": {
+            "en": "Switch Mode",
+            "es": "Modo del interruptor",
+            "it": "Modalità interruttore",
+            "de": "Schaltmodus"
+          },
+          "hint": {
+            "en": "Physical button behavior. In Momentary mode, holding the button for several seconds puts the switch in pairing mode: it leaves Homey and must be paired again.",
+            "es": "Comportamiento del botón físico. En modo momentáneo, mantener el botón pulsado varios segundos pone el interruptor en modo de emparejamiento: sale de Homey y hay que emparejarlo de nuevo.",
+            "it": "Comportamento del pulsante fisico. In modalità momentanea, tenere premuto il pulsante per alcuni secondi mette l'interruttore in modalità di abbinamento: esce da Homey e va abbinato di nuovo.",
+            "de": "Verhalten der physischen Taste. Im Momentan-Modus versetzt langes Drücken der Taste (einige Sekunden) den Schalter in den Kopplungsmodus: Er verlässt Homey und muss neu gekoppelt werden."
+          },
+          "value": "toggle",
+          "values": [
+            {
+              "id": "toggle",
+              "label": {
+                "en": "Toggle (Standard)",
+                "es": "Alternante (estándar)",
+                "it": "Alternante (standard)",
+                "de": "Umschalten (Standard)"
+              }
+            },
+            {
+              "id": "momentary",
+              "label": {
+                "en": "Momentary (Pulse)",
+                "es": "Momentáneo (pulso)",
+                "it": "Momentaneo (impulso)",
+                "de": "Momentan (Impuls)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "switch_mode_current",
+          "type": "label",
+          "label": {
+            "en": "Current Mode",
+            "es": "Modo actual",
+            "it": "Modalità attuale",
+            "de": "Aktueller Modus"
+          },
+          "hint": {
+            "en": "Read from device",
+            "es": "Leído del dispositivo",
+            "it": "Letto dal dispositivo",
+            "de": "Vom Gerät gelesen"
+          },
+          "value": "-"
+        },
+        {
+          "id": "power_on_gang1",
+          "type": "dropdown",
+          "label": {
+            "en": "Power-On Gang 1",
+            "es": "Encendido grupo 1",
+            "it": "Accensione gruppo 1",
+            "de": "Einschalten Gruppe 1"
+          },
+          "value": "lastState",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "Always On",
+                "es": "Siempre encendido",
+                "it": "Sempre acceso",
+                "de": "Immer ein"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Always Off",
+                "es": "Siempre apagado",
+                "it": "Sempre spento",
+                "de": "Immer aus"
+              }
+            },
+            {
+              "id": "lastState",
+              "label": {
+                "en": "Last State",
+                "es": "Último estado",
+                "it": "Ultimo stato",
+                "de": "Letzter Zustand"
+              }
+            }
+          ]
+        },
+        {
+          "id": "power_on_gang1_current",
+          "type": "label",
+          "label": {
+            "en": "Power-On Gang 1 (current)",
+            "es": "Encendido grupo 1 (actual)",
+            "it": "Accensione gruppo 1 (attuale)",
+            "de": "Einschalten Gruppe 1 (aktuell)"
+          },
+          "value": "-"
+        },
+        {
+          "id": "power_on_gang2",
+          "type": "dropdown",
+          "label": {
+            "en": "Power-On Gang 2",
+            "es": "Encendido grupo 2",
+            "it": "Accensione gruppo 2",
+            "de": "Einschalten Gruppe 2"
+          },
+          "value": "lastState",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "Always On",
+                "es": "Siempre encendido",
+                "it": "Sempre acceso",
+                "de": "Immer ein"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Always Off",
+                "es": "Siempre apagado",
+                "it": "Sempre spento",
+                "de": "Immer aus"
+              }
+            },
+            {
+              "id": "lastState",
+              "label": {
+                "en": "Last State",
+                "es": "Último estado",
+                "it": "Ultimo stato",
+                "de": "Letzter Zustand"
+              }
+            }
+          ]
+        },
+        {
+          "id": "power_on_gang2_current",
+          "type": "label",
+          "label": {
+            "en": "Power-On Gang 2 (current)",
+            "es": "Encendido grupo 2 (actual)",
+            "it": "Accensione gruppo 2 (attuale)",
+            "de": "Einschalten Gruppe 2 (aktuell)"
+          },
+          "value": "-"
+        },
+        {
+          "id": "power_on_gang3",
+          "type": "dropdown",
+          "label": {
+            "en": "Power-On Gang 3",
+            "es": "Encendido grupo 3",
+            "it": "Accensione gruppo 3",
+            "de": "Einschalten Gruppe 3"
+          },
+          "value": "lastState",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "Always On",
+                "es": "Siempre encendido",
+                "it": "Sempre acceso",
+                "de": "Immer ein"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Always Off",
+                "es": "Siempre apagado",
+                "it": "Sempre spento",
+                "de": "Immer aus"
+              }
+            },
+            {
+              "id": "lastState",
+              "label": {
+                "en": "Last State",
+                "es": "Último estado",
+                "it": "Ultimo stato",
+                "de": "Letzter Zustand"
+              }
+            }
+          ]
+        },
+        {
+          "id": "power_on_gang3_current",
+          "type": "label",
+          "label": {
+            "en": "Power-On Gang 3 (current)",
+            "es": "Encendido grupo 3 (actual)",
+            "it": "Accensione gruppo 3 (attuale)",
+            "de": "Einschalten Gruppe 3 (aktuell)"
+          },
+          "value": "-"
+        }
+      ],
+      "zigbee": {
+        "manufacturerName": [
+          "_TZ3000_odzoiovu",
+          "_TZ3000_lvhy15ix",
+          "_TZ3000_4o16jdca"
+        ],
+        "productId": [
+          "TS0003"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              3,
+              4,
+              5,
+              6,
+              57344,
+              57345
+            ],
+            "bindings": [
+              6
+            ]
+          },
+          "2": {
+            "clusters": [
+              4,
+              5,
+              6,
+              57345
+            ],
+            "bindings": [
+              6
+            ]
+          },
+          "3": {
+            "clusters": [
+              4,
+              5,
+              6,
+              57345
+            ],
+            "bindings": [
+              6
+            ]
+          }
+        },
+        "devices": {
+          "secondSwitch": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "3CH Relay Module - Channel 2",
+              "es": "Módulo relé 3 canales - Canal 2",
+              "it": "Modulo relè 3 canali - Canale 2",
+              "de": "3-Kanal-Relaismodul - Kanal 2"
+            },
+            "energy": {
+              "approximation": {
+                "usageOn": 0,
+                "usageOff": 0
+              }
+            },
+            "settings": [
+              {
+                "id": "device_siblings_info",
+                "type": "label",
+                "label": {
+                  "en": "Connected Switches",
+                  "es": "Interruptores conectados",
+                  "it": "Interruttori collegati",
+                  "de": "Verbundene Schalter"
+                },
+                "hint": {
+                  "en": "Other switches sharing this physical board",
+                  "es": "Otros interruptores que comparten esta placa física",
+                  "it": "Altri interruttori che condividono questa scheda fisica",
+                  "de": "Andere Schalter, die diese physische Platine teilen"
+                },
+                "value": "-"
+              },
+              {
+                "id": "power_on_gang2",
+                "type": "dropdown",
+                "label": {
+                  "en": "Power-On Gang 2",
+                  "es": "Encendido grupo 2",
+                  "it": "Accensione gruppo 2",
+                  "de": "Einschalten Gruppe 2"
+                },
+                "value": "lastState",
+                "values": [
+                  {
+                    "id": "on",
+                    "label": {
+                      "en": "Always On",
+                      "es": "Siempre encendido",
+                      "it": "Sempre acceso",
+                      "de": "Immer ein"
+                    }
+                  },
+                  {
+                    "id": "off",
+                    "label": {
+                      "en": "Always Off",
+                      "es": "Siempre apagado",
+                      "it": "Sempre spento",
+                      "de": "Immer aus"
+                    }
+                  },
+                  {
+                    "id": "lastState",
+                    "label": {
+                      "en": "Last State",
+                      "es": "Último estado",
+                      "it": "Ultimo stato",
+                      "de": "Letzter Zustand"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "power_on_gang2_current",
+                "type": "label",
+                "label": {
+                  "en": "Power-On Gang 2 (current)",
+                  "es": "Encendido grupo 2 (actual)",
+                  "it": "Accensione gruppo 2 (attuale)",
+                  "de": "Einschalten Gruppe 2 (aktuell)"
+                },
+                "value": "-"
+              }
+            ]
+          },
+          "thirdSwitch": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "3CH Relay Module - Channel 3",
+              "es": "Módulo relé 3 canales - Canal 3",
+              "it": "Modulo relè 3 canali - Canale 3",
+              "de": "3-Kanal-Relaismodul - Kanal 3"
+            },
+            "energy": {
+              "approximation": {
+                "usageOn": 0,
+                "usageOff": 0
+              }
+            },
+            "settings": [
+              {
+                "id": "device_siblings_info",
+                "type": "label",
+                "label": {
+                  "en": "Connected Switches",
+                  "es": "Interruptores conectados",
+                  "it": "Interruttori collegati",
+                  "de": "Verbundene Schalter"
+                },
+                "hint": {
+                  "en": "Other switches sharing this physical board",
+                  "es": "Otros interruptores que comparten esta placa física",
+                  "it": "Altri interruttori che condividono questa scheda fisica",
+                  "de": "Andere Schalter, die diese physische Platine teilen"
+                },
+                "value": "-"
+              },
+              {
+                "id": "power_on_gang3",
+                "type": "dropdown",
+                "label": {
+                  "en": "Power-On Gang 3",
+                  "es": "Encendido grupo 3",
+                  "it": "Accensione gruppo 3",
+                  "de": "Einschalten Gruppe 3"
+                },
+                "value": "lastState",
+                "values": [
+                  {
+                    "id": "on",
+                    "label": {
+                      "en": "Always On",
+                      "es": "Siempre encendido",
+                      "it": "Sempre acceso",
+                      "de": "Immer ein"
+                    }
+                  },
+                  {
+                    "id": "off",
+                    "label": {
+                      "en": "Always Off",
+                      "es": "Siempre apagado",
+                      "it": "Sempre spento",
+                      "de": "Immer aus"
+                    }
+                  },
+                  {
+                    "id": "lastState",
+                    "label": {
+                      "en": "Last State",
+                      "es": "Último estado",
+                      "it": "Ultimo stato",
+                      "de": "Letzter Zustand"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "power_on_gang3_current",
+                "type": "label",
+                "label": {
+                  "en": "Power-On Gang 3 (current)",
+                  "es": "Encendido grupo 3 (actual)",
+                  "it": "Accensione gruppo 3 (attuale)",
+                  "de": "Einschalten Gruppe 3 (aktuell)"
+                },
+                "value": "-"
+              }
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/switch_3_gang/assets/icon.svg",
+          "instruction": {
+            "en": "Press and hold the side reset button for ~10 seconds, OR switch the connected wall switch on/off 5 times, until the LED blinks rapidly. 3 tiles will be created.",
+            "es": "Mantén pulsado el botón lateral de reinicio ~10 segundos, O enciende/apaga el interruptor conectado 5 veces, hasta que el LED parpadee rápidamente. Se crearán 3 mosaicos.",
+            "it": "Tieni premuto il pulsante laterale di reset per ~10 secondi, OPPURE accendi/spegni l'interruttore collegato 5 volte, finché il LED lampeggia rapidamente. Verranno creati 3 riquadri.",
+            "de": "Halte die seitliche Reset-Taste ~10 Sekunden gedrückt, ODER schalte den angeschlossenen Schalter 5-mal ein/aus, bis die LED schnell blinkt. Es werden 3 Kacheln erstellt."
           }
         }
       }

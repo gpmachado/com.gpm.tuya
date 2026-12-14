@@ -1,0 +1,17 @@
+{
+  "id": "device_siblings_info",
+  "type": "label",
+  "label": {
+    "en": "Connected Switches",
+    "es": "Interruptores conectados",
+    "it": "Interruttori collegati",
+    "de": "Verbundene Schalter"
+  },
+  "hint": {
+    "en": "Other switches sharing this physical board",
+    "es": "Otros interruptores que comparten esta placa física",
+    "it": "Altri interruttori che condividono questa scheda fisica",
+    "de": "Andere Schalter, die diese physische Platine teilen"
+  },
+  "value": "-"
+}

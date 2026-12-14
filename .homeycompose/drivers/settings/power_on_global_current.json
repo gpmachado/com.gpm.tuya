@@ -1,0 +1,11 @@
+{
+  "id": "power_on_global_current",
+  "type": "label",
+  "label": {
+    "en": "Power-On Global (current)",
+    "es": "Encendido global (actual)",
+    "it": "Accensione globale (attuale)",
+    "de": "Globales Einschalten (aktuell)"
+  },
+  "value": "-"
+}

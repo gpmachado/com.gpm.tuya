@@ -1,0 +1,37 @@
+{
+  "id": "switch_mode",
+  "type": "dropdown",
+  "label": {
+    "en": "Switch Mode",
+    "es": "Modo del interruptor",
+    "it": "Modalità interruttore",
+    "de": "Schaltmodus"
+  },
+  "hint": {
+    "en": "Physical button behavior. In Momentary mode, holding the button for several seconds puts the switch in pairing mode: it leaves Homey and must be paired again.",
+    "es": "Comportamiento del botón físico. En modo momentáneo, mantener el botón pulsado varios segundos pone el interruptor en modo de emparejamiento: sale de Homey y hay que emparejarlo de nuevo.",
+    "it": "Comportamento del pulsante fisico. In modalità momentanea, tenere premuto il pulsante per alcuni secondi mette l'interruttore in modalità di abbinamento: esce da Homey e va abbinato di nuovo.",
+    "de": "Verhalten der physischen Taste. Im Momentan-Modus versetzt langes Drücken der Taste (einige Sekunden) den Schalter in den Kopplungsmodus: Er verlässt Homey und muss neu gekoppelt werden."
+  },
+  "value": "toggle",
+  "values": [
+    {
+      "id": "toggle",
+      "label": {
+        "en": "Toggle (Standard)",
+        "es": "Alternante (estándar)",
+        "it": "Alternante (standard)",
+        "de": "Umschalten (Standard)"
+      }
+    },
+    {
+      "id": "momentary",
+      "label": {
+        "en": "Momentary (Pulse)",
+        "es": "Momentáneo (pulso)",
+        "it": "Momentaneo (impulso)",
+        "de": "Momentan (Impuls)"
+      }
+    }
+  ]
+}

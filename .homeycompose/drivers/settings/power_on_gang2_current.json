@@ -1,0 +1,11 @@
+{
+  "id": "power_on_gang2_current",
+  "type": "label",
+  "label": {
+    "en": "Power-On Gang 2 (current)",
+    "es": "Encendido grupo 2 (actual)",
+    "it": "Accensione gruppo 2 (attuale)",
+    "de": "Einschalten Gruppe 2 (aktuell)"
+  },
+  "value": "-"
+}

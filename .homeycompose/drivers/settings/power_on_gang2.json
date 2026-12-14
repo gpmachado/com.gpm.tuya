@@ -1,0 +1,40 @@
+{
+  "id": "power_on_gang2",
+  "type": "dropdown",
+  "label": {
+    "en": "Power-On Gang 2",
+    "es": "Encendido grupo 2",
+    "it": "Accensione gruppo 2",
+    "de": "Einschalten Gruppe 2"
+  },
+  "value": "lastState",
+  "values": [
+    {
+      "id": "on",
+      "label": {
+        "en": "Always On",
+        "es": "Siempre encendido",
+        "it": "Sempre acceso",
+        "de": "Immer ein"
+      }
+    },
+    {
+      "id": "off",
+      "label": {
+        "en": "Always Off",
+        "es": "Siempre apagado",
+        "it": "Sempre spento",
+        "de": "Immer aus"
+      }
+    },
+    {
+      "id": "lastState",
+      "label": {
+        "en": "Last State",
+        "es": "Último estado",
+        "it": "Ultimo stato",
+        "de": "Letzter Zustand"
+      }
+    }
+  ]
+}

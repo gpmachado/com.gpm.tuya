@@ -1,0 +1,133 @@
+{
+  "id": "switch_2_gang",
+  "name": {
+    "en": "2CH Relay Module",
+    "es": "Módulo relé 2 canales",
+    "it": "Modulo relè 2 canali",
+    "de": "2-Kanal-Relaismodul"
+  },
+  "class": "socket",
+  "capabilities": [
+    "onoff",
+    "is_availability"
+  ],
+  "energy": {
+    "approximation": {
+      "usageOn": 0,
+      "usageOff": 0
+    }
+  },
+  "settings": [
+    {
+      "$extends": "device_siblings_info"
+    },
+    {
+      "$extends": "power_on_global"
+    },
+    {
+      "$extends": "power_on_global_current"
+    },
+    {
+      "$extends": "switch_mode"
+    },
+    {
+      "$extends": "switch_mode_current"
+    },
+    {
+      "$extends": "power_on_gang1"
+    },
+    {
+      "$extends": "power_on_gang1_current"
+    },
+    {
+      "$extends": "power_on_gang2"
+    },
+    {
+      "$extends": "power_on_gang2_current"
+    }
+  ],
+  "zigbee": {
+    "manufacturerName": [
+      "_TZ3000_bvrlqyj7",
+      "_TZ3000_7ed9cqgi",
+      "_TZ3000_lmlsduws",
+      "_TZ3000_qaa59zqd",
+      "_TZ3000_ruxexjfz",
+      "_TZ3000_jl7qyupf"
+    ],
+    "productId": [
+      "TS0002",
+      "TS0012"
+    ],
+    "endpoints": {
+      "1": {
+        "clusters": [
+          0,
+          3,
+          4,
+          5,
+          6,
+          57344,
+          57345
+        ],
+        "bindings": [
+          6
+        ]
+      },
+      "2": {
+        "clusters": [
+          4,
+          5,
+          6,
+          57345
+        ],
+        "bindings": [
+          6
+        ]
+      }
+    },
+    "devices": {
+      "secondSwitch": {
+        "class": "socket",
+        "capabilities": [
+          "onoff"
+        ],
+        "name": {
+          "en": "2CH Relay Module - Channel 2",
+          "es": "Módulo relé 2 canales - Canal 2",
+          "it": "Modulo relè 2 canali - Canale 2",
+          "de": "2-Kanal-Relaismodul - Kanal 2"
+        },
+        "energy": {
+          "approximation": {
+            "usageOn": 0,
+            "usageOff": 0
+          }
+        },
+        "settings": [
+          {
+            "$extends": "device_siblings_info"
+          },
+          {
+            "$extends": "power_on_gang2"
+          },
+          {
+            "$extends": "power_on_gang2_current"
+          }
+        ]
+      }
+    },
+    "learnmode": {
+      "image": "{{driverAssetsPath}}/icon.svg",
+      "instruction": {
+        "en": "Press and hold the side reset button for ~10 seconds, OR switch the connected wall switch on/off 5 times, until the LED blinks rapidly. 2 tiles will be created.",
+        "es": "Mantén pulsado el botón lateral de reinicio ~10 segundos, O enciende/apaga el interruptor conectado 5 veces, hasta que el LED parpadee rápidamente. Se crearán 2 mosaicos.",
+        "it": "Tieni premuto il pulsante laterale di reset per ~10 secondi, OPPURE accendi/spegni l'interruttore collegato 5 volte, finché il LED lampeggia rapidamente. Verranno creati 2 riquadri.",
+        "de": "Halte die seitliche Reset-Taste ~10 Sekunden gedrückt, ODER schalte den angeschlossenen Schalter 5-mal ein/aus, bis die LED schnell blinkt. Es werden 2 Kacheln erstellt."
+      }
+    }
+  },
+  "$extends": [
+    "zigbee-local"
+  ]
+}
