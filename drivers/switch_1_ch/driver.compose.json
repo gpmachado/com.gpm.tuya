@@ -28,7 +28,7 @@
       },
       "children": [
         {
-          "id": "switch_mode_global",
+          "id": "switch_mode",
           "type": "dropdown",
           "label": {
             "en": "Switch Mode",
@@ -93,7 +93,7 @@
       },
       "children": [
         {
-          "id": "power_on_behavior_global",
+          "id": "power_on_global",
           "type": "dropdown",
           "label": {
             "en": "Default behavior",
@@ -139,7 +139,7 @@
           ]
         },
         {
-          "id": "power_on_current_global",
+          "id": "power_on_global_current",
           "type": "label",
           "label": {
             "en": "Current (Global)",
@@ -167,7 +167,7 @@
       },
       "children": [
         {
-          "id": "power_on_behavior_gang1",
+          "id": "power_on_gang1",
           "type": "dropdown",
           "label": {
             "en": "Override",
@@ -213,7 +213,7 @@
           ]
         },
         {
-          "id": "power_on_current_gang1",
+          "id": "power_on_gang1_current",
           "type": "label",
           "label": {
             "en": "Current (Individual)",

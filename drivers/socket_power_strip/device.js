@@ -6,10 +6,6 @@
  *
  * Extends TuyaZclBase - reuses:
  *   _onCapabilityOnOff      retry + _markAllUnreachable
- *   _attachBacklightListener          (TuyaZclBase)
- *   _attachPowerOnGlobalListener      (TuyaZclBase)
- *   _readExtendedOnOffAttrs           (TuyaZclBase)
- *   _onSettingBacklight               (TuyaZclBase)
  *   onRenamed / onDeleted / onBecameUnavailable  (TuyaZclBase)
  *
  * Overrides:
@@ -23,8 +19,8 @@
  */
 
 const { CLUSTER } = require('zigbee-clusters');
-const { TuyaZclBase, POWER_ON_DISPLAY } = require('../../lib/TuyaZclBase');
-const { normalizeIndicatorMode } = require('../../lib/ZclOnOffSettings');
+const { TuyaZclBase } = require('../../lib/TuyaZclBase');
+const { normalizeIndicatorMode, POWER_ON_DISPLAY } = require('../../lib/ZclOnOffSettings');
 const { updateSiblingNames } = require('../../lib/connectedDevices');
 const { ONOFF_REPORT_MAX_INTERVAL_S } = require('../../lib/constants');
 
