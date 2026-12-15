@@ -1,0 +1,82 @@
+{
+  "id": "wall_switch_1_gang",
+  "name": {
+    "en": "1 Gang Wall Switch",
+    "es": "Interruptor de pared 1 canal",
+    "it": "Interruttore a parete 1 canale",
+    "de": "1-fach Wandschalter"
+  },
+  "class": "socket",
+  "capabilities": [
+    "onoff",
+    "is_availability"
+  ],
+  "energy": {
+    "approximation": {
+      "usageOn": 0,
+      "usageOff": 0
+    }
+  },
+  "settings": [
+    {
+      "$extends": "backlight_enabled"
+    },
+    {
+      "$extends": "power_on_global"
+    },
+    {
+      "$extends": "power_on_global_current"
+    },
+    {
+      "$extends": "switch_mode"
+    },
+    {
+      "$extends": "switch_mode_current"
+    },
+    {
+      "$extends": "power_on_gang1"
+    },
+    {
+      "$extends": "power_on_gang1_current"
+    }
+  ],
+  "zigbee": {
+    "manufacturerName": [
+      "_TZ3000_ysdv91bk",
+      "_TZ3000_7jx5ypra",
+      "_TZ3000_hafsqare"
+    ],
+    "productId": [
+      "TS0001",
+      "TS0011"
+    ],
+    "endpoints": {
+      "1": {
+        "clusters": [
+          0,
+          3,
+          4,
+          5,
+          6,
+          57344,
+          57345
+        ],
+        "bindings": [
+          6
+        ]
+      }
+    },
+    "learnmode": {
+      "image": "{{driverAssetsPath}}/icon.svg",
+      "instruction": {
+        "en": "Hold the setup button 5s until LED blinks.",
+        "es": "Mantén el botón de configuración 5 s hasta que el LED parpadee.",
+        "it": "Tieni premuto il pulsante di configurazione per 5 s fino a quando il LED lampeggia.",
+        "de": "Halte die Setup-Taste 5 s gedrückt, bis die LED blinkt."
+      }
+    }
+  },
+  "$extends": [
+    "zigbee-local"
+  ]
+}

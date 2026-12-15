@@ -1,0 +1,46 @@
+{
+  "id": "indicator_mode",
+  "type": "dropdown",
+  "label": {
+    "en": "LED Indicator",
+    "es": "Indicador LED",
+    "it": "Indicatore LED",
+    "de": "LED-Anzeige"
+  },
+  "hint": {
+    "en": "When to light the LED indicator.",
+    "es": "Cuándo encender el indicador LED.",
+    "it": "Quando accendere l'indicatore LED.",
+    "de": "Wann die LED-Anzeige leuchten soll."
+  },
+  "value": "status",
+  "values": [
+    {
+      "id": "off",
+      "label": {
+        "en": "Always Off",
+        "es": "Siempre apagado",
+        "it": "Sempre spento",
+        "de": "Immer aus"
+      }
+    },
+    {
+      "id": "status",
+      "label": {
+        "en": "On when powered",
+        "es": "Encendido con corriente",
+        "it": "Acceso con corrente",
+        "de": "Ein bei Strom"
+      }
+    },
+    {
+      "id": "position",
+      "label": {
+        "en": "Off when powered",
+        "es": "Apagado con corriente",
+        "it": "Spento con corrente",
+        "de": "Aus bei Strom"
+      }
+    }
+  ]
+}

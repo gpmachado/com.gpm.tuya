@@ -1,0 +1,139 @@
+{
+  "id": "wall_switch_2_gang",
+  "name": {
+    "en": "2 Gang Wall Switch",
+    "es": "Interruptor de pared 2 canales",
+    "it": "Interruttore a parete 2 canali",
+    "de": "2-fach Wandschalter"
+  },
+  "class": "socket",
+  "capabilities": [
+    "onoff",
+    "is_availability"
+  ],
+  "energy": {
+    "approximation": {
+      "usageOn": 0,
+      "usageOff": 0
+    }
+  },
+  "settings": [
+    {
+      "$extends": "device_siblings_info"
+    },
+    {
+      "$extends": "backlight_enabled"
+    },
+    {
+      "$extends": "power_on_global"
+    },
+    {
+      "$extends": "power_on_global_current"
+    },
+    {
+      "$extends": "switch_mode"
+    },
+    {
+      "$extends": "switch_mode_current"
+    },
+    {
+      "$extends": "power_on_gang1"
+    },
+    {
+      "$extends": "power_on_gang1_current"
+    },
+    {
+      "$extends": "power_on_gang2"
+    },
+    {
+      "$extends": "power_on_gang2_current"
+    }
+  ],
+  "zigbee": {
+    "manufacturerName": [
+      "_TZ3000_atp7xmd9",
+      "_TZ3000_mrqea2uu",
+      "_TZ3000_mklgayek",
+      "_TZ3000_qn8qvk9y",
+      "_TZ3000_e98krvvk",
+      "_TZ3210_nuenzetq",
+      "_TZ3000_lugaswf8",
+      "_TZ3000_zxrfobzw",
+      "_TZ3000_ruldv5dt"
+    ],
+    "productId": [
+      "TS0002",
+      "TS0012"
+    ],
+    "endpoints": {
+      "1": {
+        "clusters": [
+          0,
+          3,
+          4,
+          5,
+          6,
+          57344,
+          57345
+        ],
+        "bindings": [
+          6
+        ]
+      },
+      "2": {
+        "clusters": [
+          4,
+          5,
+          6,
+          57345
+        ],
+        "bindings": [
+          6
+        ]
+      }
+    },
+    "devices": {
+      "secondSwitch": {
+        "class": "socket",
+        "capabilities": [
+          "onoff"
+        ],
+        "name": {
+          "en": "2 Gang Wall Switch - Switch 2",
+          "es": "Interruptor de pared 2 canales - Interruptor 2",
+          "it": "Interruttore a parete 2 canali - Interruttore 2",
+          "de": "2-fach Wandschalter - Schalter 2"
+        },
+        "energy": {
+          "approximation": {
+            "usageOn": 0,
+            "usageOff": 0
+          }
+        },
+        "settings": [
+          {
+            "$extends": "device_siblings_info"
+          },
+          {
+            "$extends": "power_on_gang2"
+          },
+          {
+            "$extends": "power_on_gang2_current"
+          }
+        ]
+      }
+    },
+    "learnmode": {
+      "image": "{{driverAssetsPath}}/icon.svg",
+      "instruction": {
+        "en": "Hold the setup button 5s until LED blinks. Two tiles will be created.",
+        "es": "Mantén el botón de configuración 5 s hasta que el LED parpadee. Se crearán dos mosaicos.",
+        "it": "Tieni premuto il pulsante di configurazione per 5 s fino a quando il LED lampeggia. Verranno creati due riquadri.",
+        "de": "Halte die Setup-Taste 5 s gedrückt, bis die LED blinkt. Es werden zwei Kacheln erstellt."
+      }
+    }
+  },
+  "$extends": [
+    "zigbee-local"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "triggers": [
+    {
+      "$extends": "availability_turned_on",
+      "$id": "wall_switch_3_gang_availability_turned_on"
+    },
+    {
+      "$extends": "availability_turned_off",
+      "$id": "wall_switch_3_gang_availability_turned_off"
+    },
+    {
+      "$extends": "device_rejoined",
+      "$id": "wall_switch_3_gang_device_rejoined"
+    }
+  ]
+}

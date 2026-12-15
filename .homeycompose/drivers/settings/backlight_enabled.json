@@ -1,0 +1,17 @@
+{
+  "id": "backlight_enabled",
+  "type": "checkbox",
+  "label": {
+    "en": "LED Backlight",
+    "es": "Retroiluminación LED",
+    "it": "Retroilluminazione LED",
+    "de": "LED-Hintergrundbeleuchtung"
+  },
+  "hint": {
+    "en": "Status LED on physical buttons. If disabled, it will automatically stay OFF after a power failure.",
+    "es": "LED de estado en los botones físicos. Si está desactivado, permanecerá APAGADO automáticamente tras un corte de luz.",
+    "it": "LED di stato sui pulsanti fisici. Se disabilitato, rimarrà SPENTO automaticamente dopo un'interruzione di corrente.",
+    "de": "Status-LED an den physischen Tasten. Wenn deaktiviert, bleibt sie nach einem Stromausfall automatisch AUS."
+  },
+  "value": true
+}
