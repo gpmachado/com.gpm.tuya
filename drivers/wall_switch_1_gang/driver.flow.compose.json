@@ -12,5 +12,19 @@
       "$extends": "device_rejoined",
       "$id": "wall_switch_1_gang_device_rejoined"
     }
+  ],
+  "actions": [
+    {
+      "$extends": "set_backlight",
+      "$id": "wall_switch_1_gang_set_backlight",
+      "$filter": "capabilities=is_availability"
+    }
+  ],
+  "conditions": [
+    {
+      "$extends": "backlight_is_on",
+      "$id": "wall_switch_1_gang_backlight_is_on",
+      "$filter": "capabilities=is_availability"
+    }
   ]
 }

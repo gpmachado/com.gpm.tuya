@@ -153,6 +153,34 @@
         ]
       },
       {
+        "id": "is_playing",
+        "title": {
+          "en": "Siren is !{{playing|not playing}}",
+          "de": "Sirene ist !{{aktiv|inaktiv}}",
+          "es": "La sirena está !{{sonando|sin sonar}}",
+          "it": "La sirena è !{{attiva|non attiva}}"
+        },
+        "titleFormatted": {
+          "en": "[[device]] siren is !{{playing|not playing}}",
+          "de": "Die Sirene von [[device]] ist !{{aktiv|inaktiv}}",
+          "es": "La sirena de [[device]] está !{{sonando|sin sonar}}",
+          "it": "La sirena di [[device]] è !{{attiva|non attiva}}"
+        },
+        "hint": {
+          "en": "Check if the siren is currently active.",
+          "de": "Prüft, ob die Sirene derzeit aktiv ist.",
+          "es": "Comprueba si la sirena está activa actualmente.",
+          "it": "Controlla se la sirena è attualmente attiva."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ekaza_siren"
+          }
+        ]
+      },
+      {
         "id": "wall_switch_1_gang_backlight_is_on",
         "title": {
           "en": "Backlight is on",
@@ -217,175 +245,9 @@
             "filter": "driver_id=wall_switch_3_gang&capabilities=is_availability"
           }
         ]
-      },
-      {
-        "id": "is_playing",
-        "title": {
-          "en": "Siren is !{{playing|not playing}}",
-          "de": "Sirene ist !{{aktiv|inaktiv}}",
-          "es": "La sirena está !{{sonando|sin sonar}}",
-          "it": "La sirena è !{{attiva|non attiva}}"
-        },
-        "titleFormatted": {
-          "en": "[[device]] siren is !{{playing|not playing}}",
-          "de": "Die Sirene von [[device]] ist !{{aktiv|inaktiv}}",
-          "es": "La sirena de [[device]] está !{{sonando|sin sonar}}",
-          "it": "La sirena di [[device]] è !{{attiva|non attiva}}"
-        },
-        "hint": {
-          "en": "Check if the siren is currently active.",
-          "de": "Prüft, ob die Sirene derzeit aktiv ist.",
-          "es": "Comprueba si la sirena está activa actualmente.",
-          "it": "Controlla se la sirena è attualmente attiva."
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=ekaza_siren"
-          }
-        ]
       }
     ],
     "actions": [
-      {
-        "id": "wall_switch_1_gang_set_backlight",
-        "title": {
-          "en": "Set backlight",
-          "es": "Configurar retroiluminación",
-          "it": "Imposta retroilluminazione",
-          "de": "Hintergrundbeleuchtung einstellen"
-        },
-        "titleFormatted": {
-          "en": "Turn backlight [[state]]",
-          "es": "Poner la retroiluminación en [[state]]",
-          "it": "Imposta la retroilluminazione su [[state]]",
-          "de": "Hintergrundbeleuchtung auf [[state]] stellen"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=wall_switch_1_gang&capabilities=is_availability"
-          },
-          {
-            "name": "state",
-            "type": "dropdown",
-            "values": [
-              {
-                "id": "on",
-                "label": {
-                  "en": "On",
-                  "es": "Encendida",
-                  "it": "Accesa",
-                  "de": "An"
-                }
-              },
-              {
-                "id": "off",
-                "label": {
-                  "en": "Off",
-                  "es": "Apagada",
-                  "it": "Spenta",
-                  "de": "Aus"
-                }
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "wall_switch_2_gang_set_backlight",
-        "title": {
-          "en": "Set backlight",
-          "es": "Configurar retroiluminación",
-          "it": "Imposta retroilluminazione",
-          "de": "Hintergrundbeleuchtung einstellen"
-        },
-        "titleFormatted": {
-          "en": "Turn backlight [[state]]",
-          "es": "Poner la retroiluminación en [[state]]",
-          "it": "Imposta la retroilluminazione su [[state]]",
-          "de": "Hintergrundbeleuchtung auf [[state]] stellen"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=wall_switch_2_gang&capabilities=is_availability"
-          },
-          {
-            "name": "state",
-            "type": "dropdown",
-            "values": [
-              {
-                "id": "on",
-                "label": {
-                  "en": "On",
-                  "es": "Encendida",
-                  "it": "Accesa",
-                  "de": "An"
-                }
-              },
-              {
-                "id": "off",
-                "label": {
-                  "en": "Off",
-                  "es": "Apagada",
-                  "it": "Spenta",
-                  "de": "Aus"
-                }
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "wall_switch_3_gang_set_backlight",
-        "title": {
-          "en": "Set backlight",
-          "es": "Configurar retroiluminación",
-          "it": "Imposta retroilluminazione",
-          "de": "Hintergrundbeleuchtung einstellen"
-        },
-        "titleFormatted": {
-          "en": "Turn backlight [[state]]",
-          "es": "Poner la retroiluminación en [[state]]",
-          "it": "Imposta la retroilluminazione su [[state]]",
-          "de": "Hintergrundbeleuchtung auf [[state]] stellen"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=wall_switch_3_gang&capabilities=is_availability"
-          },
-          {
-            "name": "state",
-            "type": "dropdown",
-            "values": [
-              {
-                "id": "on",
-                "label": {
-                  "en": "On",
-                  "es": "Encendida",
-                  "it": "Accesa",
-                  "de": "An"
-                }
-              },
-              {
-                "id": "off",
-                "label": {
-                  "en": "Off",
-                  "es": "Apagada",
-                  "it": "Spenta",
-                  "de": "Aus"
-                }
-              }
-            ]
-          }
-        ]
-      },
       {
         "id": "wireless_switch_remote_2_gang_simulate_press",
         "title": {
@@ -1003,6 +865,144 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=ekaza_siren"
+          }
+        ]
+      },
+      {
+        "id": "wall_switch_1_gang_set_backlight",
+        "title": {
+          "en": "Set backlight",
+          "es": "Configurar retroiluminación",
+          "it": "Imposta retroilluminazione",
+          "de": "Hintergrundbeleuchtung einstellen"
+        },
+        "titleFormatted": {
+          "en": "Turn backlight [[state]]",
+          "es": "Poner la retroiluminación en [[state]]",
+          "it": "Imposta la retroilluminazione su [[state]]",
+          "de": "Hintergrundbeleuchtung auf [[state]] stellen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=wall_switch_1_gang&capabilities=is_availability"
+          },
+          {
+            "name": "state",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On",
+                  "es": "Encendida",
+                  "it": "Accesa",
+                  "de": "An"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "es": "Apagada",
+                  "it": "Spenta",
+                  "de": "Aus"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wall_switch_2_gang_set_backlight",
+        "title": {
+          "en": "Set backlight",
+          "es": "Configurar retroiluminación",
+          "it": "Imposta retroilluminazione",
+          "de": "Hintergrundbeleuchtung einstellen"
+        },
+        "titleFormatted": {
+          "en": "Turn backlight [[state]]",
+          "es": "Poner la retroiluminación en [[state]]",
+          "it": "Imposta la retroilluminazione su [[state]]",
+          "de": "Hintergrundbeleuchtung auf [[state]] stellen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=wall_switch_2_gang&capabilities=is_availability"
+          },
+          {
+            "name": "state",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On",
+                  "es": "Encendida",
+                  "it": "Accesa",
+                  "de": "An"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "es": "Apagada",
+                  "it": "Spenta",
+                  "de": "Aus"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wall_switch_3_gang_set_backlight",
+        "title": {
+          "en": "Set backlight",
+          "es": "Configurar retroiluminación",
+          "it": "Imposta retroilluminazione",
+          "de": "Hintergrundbeleuchtung einstellen"
+        },
+        "titleFormatted": {
+          "en": "Turn backlight [[state]]",
+          "es": "Poner la retroiluminación en [[state]]",
+          "it": "Imposta la retroilluminazione su [[state]]",
+          "de": "Hintergrundbeleuchtung auf [[state]] stellen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=wall_switch_3_gang&capabilities=is_availability"
+          },
+          {
+            "name": "state",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On",
+                  "es": "Encendida",
+                  "it": "Accesa",
+                  "de": "An"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "es": "Apagada",
+                  "it": "Spenta",
+                  "de": "Aus"
+                }
+              }
+            ]
           }
         ]
       }

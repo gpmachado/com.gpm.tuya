@@ -1,5 +1,4 @@
 {
-  "id": "wall_switch_3_gang_set_backlight",
   "title": {
     "en": "Set backlight",
     "es": "Configurar retroiluminación",
@@ -13,11 +12,6 @@
     "de": "Hintergrundbeleuchtung auf [[state]] stellen"
   },
   "args": [
-    {
-      "type": "device",
-      "name": "device",
-      "filter": "driver_id=wall_switch_3_gang&capabilities=is_availability"
-    },
     {
       "name": "state",
       "type": "dropdown",

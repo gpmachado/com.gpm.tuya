@@ -1,5 +1,4 @@
 {
-  "id": "wall_switch_2_gang_backlight_is_on",
   "title": {
     "en": "Backlight is on",
     "es": "La retroiluminación está encendida",
@@ -11,12 +10,5 @@
     "es": "Verdadero cuando la retroiluminación física del dispositivo está encendida",
     "it": "Vero quando la retroilluminazione fisica del dispositivo è attualmente accesa",
     "de": "Wahr, wenn die physische Hintergrundbeleuchtung des Geräts aktuell an ist"
-  },
-  "args": [
-    {
-      "type": "device",
-      "name": "device",
-      "filter": "driver_id=wall_switch_2_gang&capabilities=is_availability"
-    }
-  ]
+  }
 }
